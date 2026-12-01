@@ -140,6 +140,35 @@ footer{background:var(--soft);padding:40px 0 60px;font-size:14px;color:var(--ink
 footer .wrap{display:grid;gap:8px}
 footer nav{display:flex;flex-wrap:wrap;gap:20px}
 footer nav a{color:var(--ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+
+.hero{padding:34px 0 56px}
+.hero .seg{margin-top:24px}
+.hero .who{margin-top:16px;color:var(--ink2);font-size:16px}
+.hero .viewer{margin-top:14px}
+.hero .chips2{margin-top:26px}
+.swap{transition:none}
+.viewer .chips{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scrollbar-width:none;padding:2px 2px 4px}
+.viewer .chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto}
+.chip[aria-pressed=true]{background:var(--ob);border-color:var(--ob);color:#fff}
+.reset{min-height:44px}
+.stat{flex-direction:column;align-items:flex-start;gap:4px}
+.unis{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px}
+.unis span{font-size:15px;padding:6px 12px}
+.dk figcaption{background:none;padding:8px 2px 0}
+.dark{background:#000;color:#fff}
+.dark details.sch{background:#1c1c1e;color:#fff}
+.dark .sch-g li{color:#b8b8bd}.dark .sch-g li b{color:#fff}.dark .sch-g li.hot span{color:#ffb066}
+.day .t{padding-top:140px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6) 40%,rgba(0,0,0,.92))}
+.price{padding:130px 0}
+.nav .btn{opacity:0;pointer-events:none;transition:opacity .2s}
+body.past .nav .btn{opacity:1;pointer-events:auto}
+@media(max-width:700px){
+ .frame{aspect-ratio:1/1}
+ .stage{width:160%;left:calc(-60% * var(--px,.5));right:auto}
+ .hero h1{font-size:clamp(52px,14vw,104px)}
+ .day{flex:0 0 86%}
+}
 .bar{display:none}
 @media(max-width:700px){
  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -163,32 +192,21 @@ footer nav a{color:var(--ink);font-weight:600;text-decoration:none;display:inlin
 <section class="hero" id="top">
  <div class="wrap">
   <p class="eye">Portfolio Camp for TCAS 1</p>
-  <h1>3 วัน ได้<br><span class="swap" aria-live="off"><span class="on">พอร์ต 1 เล่ม</span><span>คอนเซ็ปเกม</span></span></h1>
-  <div class="chips2"><span>ม.4–6</span><span>4–6 ธ.ค.</span><span>ออนไลน์</span><span class="dsk">190 บาท</span></div>
-  <a class="btn" href="https://www.hamsterhub.co/portcamp#register">สมัคร</a>
-  <div class="hero-m">
-   <img class="on" src="img/camp-portfolio-board2.webp" alt="ตัวอย่างพอร์ต จดหมายแนะนำตัว และการซ้อมสัมภาษณ์" width="1600" height="1000" fetchpriority="high">
-   <img src="img/concept-board3.webp" alt="ตัวอย่างคอนเซ็ปเกม ตัวละคร ฉาก ด่าน และระบบเกม" width="1600" height="1000">
-   <span class="lbl">ภาพตัวอย่าง</span><span class="cap">มีผลงานแล้ว</span>
-  </div>
- </div>
-</section>
-
-<section class="sec" id="tracks">
- <div class="wrap">
-  <h2 class="h2 center">น้องอยู่ทางไหน</h2>
+  <h1>3 วัน ได้<br><span class="swap"><span class="on">พอร์ต 1 เล่ม</span><span>คอนเซ็ปเกม</span></span></h1>
   <div class="seg" role="tablist" aria-label="เลือก Track">
-   <button role="tab" aria-selected="true" aria-controls="p-port" id="t-port">มีผลงานแล้ว<small>Portfolio Track</small></button>
-   <button role="tab" aria-selected="false" aria-controls="p-proj" id="t-proj">ยังไม่มีผลงาน<small>Project Track</small></button>
+   <button role="tab" aria-selected="true" aria-controls="p-port" id="t-port">มีผลงานแล้ว</button>
+   <button role="tab" aria-selected="false" aria-controls="p-proj" id="t-proj">ยังไม่มีผลงาน</button>
   </div>
   <div class="pane" id="p-port" role="tabpanel" aria-labelledby="t-port">
-   <p class="get">ได้<em>พอร์ต 1 เล่ม</em></p><p class="who">เหมาะกับ ม.6 ที่จะยื่นรอบนี้</p>
-   <div class="viewer" id="v-port"><div class="frame"><div class="stage"><img src="img/camp-portfolio-board2.webp" alt="ตัวอย่างพอร์ต จดหมายแนะนำตัว และการซ้อมสัมภาษณ์" width="1600" height="1000" loading="lazy"><button class="dot" type="button" style="--x:36%;--y:56%" data-i="0" aria-label="ซูมดูซ้อมสัมภาษณ์กับกรรมการ"></button><button class="dot" type="button" style="--x:63%;--y:38%" data-i="1" aria-label="ซูมดูจัดหน้าพอร์ต"></button><button class="dot" type="button" style="--x:78%;--y:68%" data-i="2" aria-label="ซูมดูเขียน SOP"></button></div><span class="lbl">ภาพตัวอย่าง</span><button class="reset" type="button" aria-label="ดูทั้งภาพ">ดูทั้งภาพ</button></div><div class="chips"><button class="chip" type="button" data-i="0" data-x="36" data-y="56">ซ้อมสัมภาษณ์กับกรรมการ</button><button class="chip" type="button" data-i="1" data-x="63" data-y="38">จัดหน้าพอร์ต</button><button class="chip" type="button" data-i="2" data-x="78" data-y="68">เขียน SOP</button></div></div>
+   <p class="who">Portfolio Track เหมาะกับ ม.6 ที่จะยื่นรอบนี้</p>
+   <div class="viewer" id="v-port" style="--px:.55"><div class="frame"><div class="stage"><img src="img/camp-portfolio-board2.webp" alt="ตัวอย่างพอร์ต จดหมายแนะนำตัว และการซ้อมสัมภาษณ์" width="1600" height="1000" loading="lazy"><button class="dot" type="button" style="--x:36%;--y:56%" data-i="0" aria-label="ซูมดูซ้อมสัมภาษณ์กับกรรมการ"></button><button class="dot" type="button" style="--x:63%;--y:38%" data-i="1" aria-label="ซูมดูจัดหน้าพอร์ต"></button><button class="dot" type="button" style="--x:78%;--y:68%" data-i="2" aria-label="ซูมดูเขียน SOP"></button></div><span class="lbl">ภาพตัวอย่าง</span><button class="reset" type="button" aria-label="ดูทั้งภาพ">ดูทั้งภาพ</button></div><div class="chips"><button class="chip" type="button" data-i="0" data-x="36" data-y="56">ซ้อมสัมภาษณ์กับกรรมการ</button><button class="chip" type="button" data-i="1" data-x="63" data-y="38">จัดหน้าพอร์ต</button><button class="chip" type="button" data-i="2" data-x="78" data-y="68">เขียน SOP</button></div></div>
   </div>
   <div class="pane" id="p-proj" role="tabpanel" aria-labelledby="t-proj" hidden>
-   <p class="get">ได้<em>คอนเซ็ปเกม</em></p><p class="who">เหมาะกับ ม.4–5 ที่เริ่มจากศูนย์</p>
-   <div class="viewer" id="v-proj"><div class="frame"><div class="stage"><img src="img/concept-board3.webp" alt="ตัวอย่างคอนเซ็ปเกม ตัวละคร ฉาก ด่าน และระบบเกม" width="1600" height="1000" loading="lazy"><button class="dot" type="button" style="--x:24%;--y:36%" data-i="0" aria-label="ซูมดูออกแบบด่าน"></button><button class="dot" type="button" style="--x:30%;--y:80%" data-i="1" aria-label="ซูมดูออกแบบตัวละคร"></button><button class="dot" type="button" style="--x:76%;--y:60%" data-i="2" aria-label="ซูมดูวางระบบเกม"></button></div><span class="lbl">ภาพตัวอย่างคอนเซ็ปเกม</span><button class="reset" type="button" aria-label="ดูทั้งภาพ">ดูทั้งภาพ</button></div><div class="chips"><button class="chip" type="button" data-i="0" data-x="24" data-y="36">ออกแบบด่าน</button><button class="chip" type="button" data-i="1" data-x="30" data-y="80">ออกแบบตัวละคร</button><button class="chip" type="button" data-i="2" data-x="76" data-y="60">วางระบบเกม</button></div></div>
+   <p class="who">Project Track เหมาะกับ ม.4–5 ที่เริ่มจากศูนย์</p>
+   <div class="viewer" id="v-proj" style="--px:.5"><div class="frame"><div class="stage"><img src="img/concept-board3.webp" alt="ตัวอย่างคอนเซ็ปเกม ตัวละคร ฉาก ด่าน และระบบเกม" width="1600" height="1000" loading="lazy"><button class="dot" type="button" style="--x:24%;--y:36%" data-i="0" aria-label="ซูมดูออกแบบด่าน"></button><button class="dot" type="button" style="--x:30%;--y:80%" data-i="1" aria-label="ซูมดูออกแบบตัวละคร"></button><button class="dot" type="button" style="--x:76%;--y:60%" data-i="2" aria-label="ซูมดูวางระบบเกม"></button></div><span class="lbl">ภาพตัวอย่าง</span><button class="reset" type="button" aria-label="ดูทั้งภาพ">ดูทั้งภาพ</button></div><div class="chips"><button class="chip" type="button" data-i="0" data-x="24" data-y="36">ออกแบบด่าน</button><button class="chip" type="button" data-i="1" data-x="30" data-y="80">ออกแบบตัวละคร</button><button class="chip" type="button" data-i="2" data-x="76" data-y="60">วางระบบเกม</button></div></div>
   </div>
+  <div class="chips2"><span>ม.4–6</span><span>4–6 ธ.ค.</span><span>ออนไลน์</span><span class="dsk">190 บาท</span></div>
+  <a class="btn" href="https://www.hamsterhub.co/portcamp#register">สมัคร</a>
  </div>
 </section>
 
@@ -219,7 +237,7 @@ footer nav a{color:var(--ink);font-weight:600;text-decoration:none;display:inlin
  </div>
 </section>
 
-<section class="sec" id="days">
+<section class="sec dark" id="days">
  <div class="wrap">
   <h2 class="h2">3 วันในค่าย</h2>
   <div class="days">
@@ -258,14 +276,9 @@ footer nav a{color:var(--ink);font-weight:600;text-decoration:none;display:inlin
  </div>
 </section>
 
-<section class="sec">
- <div class="wrap dec">
-  <div><h2 class="h2">ธันวาคมนี้<br>ยังมีต่อ</h2><p class="sub">AI Kickstarter 3 และ X'Mas Business Pitching</p></div>
-  <img src="img/dec-timeline.jpg" alt="กิจกรรมเดือนธันวาคม Portfolio Camp 4–6 ธ.ค. AI Kickstarter 3 11–13 ธ.ค. X'Mas Business Pitching 18–20 ธ.ค." width="1199" height="1312" loading="lazy">
- </div>
-</section>
 
-<section class="sec soft" id="faq">
+
+<section class="sec" id="faq">
  <div class="wrap">
   <h2 class="h2 center">คำถามที่พบบ่อย</h2>
   <div class="faq">
@@ -276,6 +289,13 @@ footer nav a{color:var(--ink);font-weight:600;text-decoration:none;display:inlin
    <details><summary>ผู้ปกครองติดต่อทีมงานได้ทางไหน?</summary><p>ทัก <a href="https://page.line.me/jkm4247u?openQrModal=true" target="_blank" rel="noopener">LINE ทีมงาน Hamster Hub</a> ถามได้ก่อนสมัคร</p></details>
    <details><summary>เข้าค่ายแล้วติดมหาลัยแน่นอนไหม?</summary><p>ไม่มีใครรับประกันได้ ค่ายช่วยให้ผลงานและพอร์ตพร้อม ส่วนการรับเข้าขึ้นอยู่กับเกณฑ์ของแต่ละมหาวิทยาลัย</p></details>
   </div>
+ </div>
+</section>
+
+<section class="sec soft">
+ <div class="wrap dec">
+  <div><h2 class="h2">ธันวาคมนี้<br>ยังมีต่อ</h2><p class="sub">AI Kickstarter 3 และ X'Mas Business Pitching</p></div>
+  <img src="img/dec-timeline.jpg" alt="กิจกรรมเดือนธันวาคม Portfolio Camp 4–6 ธ.ค. AI Kickstarter 3 11–13 ธ.ค. X'Mas Business Pitching 18–20 ธ.ค." width="1199" height="1312" loading="lazy">
  </div>
 </section>
 </main>
@@ -290,12 +310,10 @@ footer nav a{color:var(--ink);font-weight:600;text-decoration:none;display:inlin
 <script>
 (()=>{
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// hero: swap word and picture together
-const sw=[...document.querySelectorAll('.swap span')],hi=[...document.querySelectorAll('.hero-m img')],cap=document.querySelector('.hero-m .cap'),caps=['มีผลงานแล้ว','ยังไม่มีผลงาน'];let k=0;
-if(!rm)setInterval(()=>{k=1-k;sw.forEach((e,i)=>e.classList.toggle('on',i===k));hi.forEach((e,i)=>e.classList.toggle('on',i===k));cap.textContent=caps[k]},3200);
 // tabs
 const tabs=[...document.querySelectorAll('[role=tab]')];
-tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(o=>{const on=o===t;o.setAttribute('aria-selected',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on});(window.dataLayer=window.dataLayer||[]).push({event:'select_track',track:t.id})}));
+const sw=[...document.querySelectorAll('.swap span')];
+tabs.forEach((t,ti)=>t.addEventListener('click',()=>{sw.forEach((e,i)=>e.classList.toggle('on',i===ti));tabs.forEach(o=>{const on=o===t;o.setAttribute('aria-selected',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on});(window.dataLayer=window.dataLayer||[]).push({event:'select_track',track:t.id})}));
 // zoom viewer
 document.querySelectorAll('.viewer').forEach(v=>{
  const fr=v.querySelector('.frame'),st=v.querySelector('.stage'),chips=[...v.querySelectorAll('.chip')];
@@ -306,6 +324,7 @@ document.querySelectorAll('.viewer').forEach(v=>{
  v.querySelector('.reset').onclick=()=>go(-1);
 });
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const r=document.getElementById(b.dataset.for);r.scrollBy({left:(r.firstElementChild.offsetWidth+16)*b.dataset.go,behavior:rm?'auto':'smooth'})}));
+new IntersectionObserver(([e])=>document.body.classList.toggle('past',!e.isIntersecting)).observe(document.getElementById('top'));
 new IntersectionObserver(([e])=>document.body.classList.toggle('reg-in',e.isIntersecting),{threshold:.3}).observe(document.getElementById('register'));
 window.dataLayer=window.dataLayer||[];
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
