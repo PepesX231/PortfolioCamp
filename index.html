@@ -25,7 +25,11 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
 .sub{font-size:clamp(18px,2vw,22px);color:var(--ink2);margin-top:10px}
 .center{text-align:center}
 .lbl{position:absolute;right:14px;top:14px;font-size:12px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:3px 9px;border-radius:99px;z-index:2}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ob);color:#fff;font-weight:700;font-size:18px;text-decoration:none;padding:15px 32px;border-radius:99px;border:0;cursor:pointer;min-height:52px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ob);color:#fff;font-weight:700;font-size:18px;text-decoration:none;padding:14px 32px;border-radius:99px;border:0;cursor:pointer;min-height:52px}
+.bar{display:none}
+.price .q a,.faq p a,footer nav a{display:inline-flex;align-items:center;min-height:44px}
+.brand{min-height:44px}
+.vbtn{position:absolute;left:36px;bottom:14px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:16px;cursor:pointer;z-index:2}
 .btn:hover{background:#c95600}
 :focus-visible{outline:3px solid #1a73e8;outline-offset:3px}
 .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px)}
@@ -40,7 +44,9 @@ body.reg-in .nav .btn{visibility:hidden}
 .hero-m .lbl{right:36px}
 .hero h1{font-size:clamp(44px,8.4vw,100px);font-weight:800;margin-top:4px;line-height:1.05}
 .hero .when{font-size:clamp(17px,2vw,21px);color:var(--ink2);margin:16px 0 24px}
-.hero .when b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 10px}
+.chips span{background:var(--soft);border-radius:99px;padding:6px 14px;font-weight:600;font-size:16px}
+.proof{color:var(--ot);font-weight:700;font-size:16px;margin-bottom:22px}
 .hero-m{position:relative;margin:44px auto 0;max-width:1400px;padding:0 22px}
 .hero-m video{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:var(--r);background:#000}
 @media(max-width:700px){.hero-m video{aspect-ratio:4/3}}
@@ -52,7 +58,7 @@ body.reg-in .nav .btn{visibility:hidden}
 .door .t{position:absolute;left:0;right:0;bottom:0;padding:90px 28px 28px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.7) 45%,rgba(0,0,0,.9))}
 .door .who{font-weight:700;font-size:17px;color:#ffd2a6}
 .door h3{font-size:clamp(32px,4vw,48px);font-weight:800;margin-top:2px}
-.plus{position:absolute;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;line-height:1;cursor:pointer;z-index:3}
+.plus{position:absolute;right:22px;bottom:26px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;line-height:1;cursor:pointer;z-index:3}
 .door .t{padding-right:80px}
 @media(max-width:760px){.doors{grid-template-columns:1fr}.door{aspect-ratio:4/4.4}}
 .row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 22px 8px;margin:0 -22px;scrollbar-width:none}
@@ -69,7 +75,7 @@ body.reg-in .nav .btn{visibility:hidden}
 .game p{margin-top:10px;color:#d1d1d6;font-size:16px}
 .game p b{color:#fff}
 .pad{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
-.pad button{width:44px;height:44px;border-radius:50%;border:0;background:#2c2c2e;color:#fff;font-size:22px;cursor:pointer}
+.pad button{width:48px;height:48px;border-radius:50%;border:0;background:#2c2c2e;color:#fff;font-size:22px;cursor:pointer}
 .days{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
 .day{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:#000;color:#fff}
 .day img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -126,7 +132,29 @@ dialog h3{font-size:30px;font-weight:800}
 dialog ol{margin:16px 0 0 20px;display:grid;gap:10px;font-size:17px}
 dialog .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
 dialog .btn{margin-top:22px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:700px){
+ body{font-size:17px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .nav .btn,.dsk{display:none}
+ .sec{padding:72px 0}
+ .hero{padding-top:28px}
+ .proof{margin-bottom:0}
+ .hero .wrap>.btn{display:none}
+ .hero-m{margin-top:24px;padding:0 16px}
+ .hero-m .lbl{right:28px}
+ .vbtn{left:28px}
+ .wrap{padding:0 20px}
+ .row{padding:24px 20px 8px;margin:0 -20px;scroll-padding-left:20px}
+ .doors{margin-top:28px;gap:14px}
+ .days{margin-top:28px;gap:14px}
+ .price .big{font-size:120px}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;gap:12px;background:#fff;border-top:1px solid var(--line);padding:10px 16px max(10px,env(safe-area-inset-bottom));transition:transform .3s}
+ .bar p{flex:1;line-height:1.25}
+ .bar b{font-size:20px;display:block}
+ .bar span{font-size:14px;color:var(--ink2)}
+ .bar .btn{min-width:140px;min-height:50px;padding:12px 24px}
+ body.reg-in .bar{transform:translateY(110%)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
 </style>
 </head>
 <body>
@@ -136,10 +164,11 @@ dialog .btn{margin-top:22px}
  <div class="wrap">
   <p class="eye">Portfolio Camp for TCAS 1</p>
   <h1><span class="nw">สร้างผลงาน</span> <span class="nw">ทำพอร์ต</span><br><span class="nw">จบใน 3 วัน</span></h1>
-  <p class="when"><b>4–6 ธ.ค. 2569</b> ออนไลน์ <b>190 บาท</b></p>
+  <div class="chips"><span>ม.4–6</span><span>3 วัน 4–6 ธ.ค.</span><span>ออนไลน์</span><span class="dsk">190 บาท</span></div>
+  <p class="proof">รุ่นพี่ DEK69 ติด จุฬาฯ มหิดล เกษตรฯ สจล.</p>
   <a class="btn" href="https://www.hamsterhub.co/portcamp#register">สมัคร</a>
  </div>
- <div class="hero-m"><video src="vid/command-select.mp4" poster="img/command-select.jpg" muted playsinline loop autoplay preload="auto" aria-label="คลิปเกม COMMAND SELECT ที่นักเรียน Hamster Hub ทำเอง"></video><span class="lbl">เกมที่นักเรียนทำเอง</span></div>
+ <div class="hero-m"><link rel="preload" as="image" href="img/command-select.jpg" fetchpriority="high"><video id="hv" src="vid/command-select.mp4" poster="img/command-select.jpg" width="1280" height="720" muted playsinline loop autoplay preload="auto" aria-label="คลิปเกม COMMAND SELECT ที่นักเรียน Hamster Hub ทำเอง"></video><span class="lbl">เกมที่นักเรียนทำเอง</span><button class="vbtn" type="button" aria-label="หยุดคลิป" data-v="hv">❚❚</button></div>
 </section>
 
 <section class="sec" id="tracks">
@@ -244,10 +273,8 @@ dialog .btn{margin-top:22px}
   <div class="faq">
    <details><summary>ไม่มีพื้นฐานเลย สมัครได้ไหม?</summary><p>ได้ เลือก Project Track แล้วเริ่มจากการคิดไอเดีย ไม่ต้องเขียนโปรแกรมเป็นมาก่อน</p></details>
    <details><summary>อยู่ ม.5 สมัครได้ไหม?</summary><p>ได้ ถ้ายังไม่มีผลงานเลือก Project Track ถ้ามีผลงานแล้วเลือก Portfolio Track ได้</p></details>
-   <details><summary>ผลงานที่มีไม่ใช่เกม สมัครได้ไหม?</summary><p>ได้ ผลงานแบบไหนก็เอามาทำพอร์ตใน Portfolio Track ได้</p></details>
-   <details><summary>ยังไม่รู้ว่าจะเข้าคณะไหน สมัครได้ไหม?</summary><p>ได้ คืนแรกรุ่นพี่จะเล่าว่าแต่ละคณะเรียนอะไร และถามต่อได้ทุกคืน</p></details>
+   <details><summary>190 บาท ได้อะไรบ้าง?</summary><p>เข้าค่ายครบ 3 วัน ทำพอร์ตหรือผลงานชิ้นแรกตาม Track ซ้อมสัมภาษณ์ คุยกับรุ่นพี่มหาลัย 3 คืน ฟังพี่ก๊อกคนทำเกม ARAYA และเปิดบูธโชว์ผลงาน</p></details>
    <details><summary>ต้องเตรียมอะไรบ้าง?</summary><p>คอมพิวเตอร์หรือโน้ตบุ๊ก อินเทอร์เน็ต และบัญชี Discord ถ้าเลือก Portfolio Track ให้เตรียมไฟล์ผลงานที่มีมาด้วย</p></details>
-   <details><summary>ต้องเดินทางไหม?</summary><p>ไม่ต้อง ทั้งค่ายอยู่ออนไลน์ทาง Discord และ HamsVillage</p></details>
    <details><summary>ผู้ปกครองติดต่อทีมงานได้ทางไหน?</summary><p>ทัก <a href="https://page.line.me/jkm4247u?openQrModal=true" target="_blank" rel="noopener">LINE ทีมงาน Hamster Hub</a> ถามได้ก่อนสมัคร</p></details>
    <details><summary>เข้าค่ายแล้วติดมหาลัยแน่นอนไหม?</summary><p>ไม่มีใครรับประกันได้ ค่ายช่วยให้ผลงานและพอร์ตพร้อม ส่วนการรับเข้าขึ้นอยู่กับเกณฑ์ของแต่ละมหาวิทยาลัย</p></details>
   </div>
@@ -261,6 +288,8 @@ dialog .btn{margin-top:22px}
   <nav><a href="https://www.hamsterhub.co/" target="_blank" rel="noopener">เว็บไซต์ Hamster Hub</a><a href="https://page.line.me/jkm4247u?openQrModal=true" target="_blank" rel="noopener">ทัก LINE ทีมงาน</a></nav>
  </div>
 </footer>
+
+<div class="bar" aria-label="สมัครค่าย"><p><b>190 บาท</b><span>4–6 ธ.ค. ออนไลน์</span></p><a class="btn" href="https://www.hamsterhub.co/portcamp#register">สมัคร</a></div>
 
 <dialog id="dlg-proj" aria-label="Project Track">
  <button class="x" type="button" aria-label="ปิด">×</button>
@@ -284,6 +313,7 @@ if(rm)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!rm){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.4});
 document.querySelectorAll('video[data-auto]').forEach(v=>io.observe(v));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const r=document.getElementById(b.dataset.for);r.scrollBy({left:(r.firstElementChild.offsetWidth+16)*b.dataset.go,behavior:rm?'auto':'smooth'})}));
+document.querySelectorAll('[data-v]').forEach(b=>{const v=document.getElementById(b.dataset.v);b.onclick=()=>{if(v.paused){v.play();b.textContent='❚❚';b.setAttribute('aria-label','หยุดคลิป')}else{v.pause();b.textContent='▶';b.setAttribute('aria-label','เล่นคลิป')}};v.play()?.catch(()=>{b.textContent='▶'})});
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{document.getElementById(b.dataset.open).showModal();(window.dataLayer=window.dataLayer||[]).push({event:'open_track',track:b.dataset.open})}));
 document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})});
 new IntersectionObserver(([e])=>document.body.classList.toggle('reg-in',e.isIntersecting),{threshold:.3}).observe(document.getElementById('register'));
