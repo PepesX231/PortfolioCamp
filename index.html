@@ -939,7 +939,8 @@ body.reg-in .top .btn{visibility:hidden}
 .track-compare tbody td:nth-child(1){color:#f6d4e4}
 .track-compare tbody td:nth-child(2){color:#d4e2ff}
 .sample-open{display:grid;gap:8px;width:100%;margin:18px 0 0;padding:0;border:0;background:none;color:#eee;cursor:zoom-in;text-align:center}
-.sample-art{display:block;width:100%;height:auto;border-radius:16px}
+.sample-art{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain}
+.sample-large .sample-art{aspect-ratio:auto;max-height:calc(88vh - 95px)}
 .sample-label{display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:44px;padding:3px 4px;font-size:clamp(12px,1.5vw,16px);font-weight:600}
 .sample-label svg{flex:0 0 17px;width:17px;height:17px}
 .sample-open:hover .sample-label{text-decoration:underline;text-underline-offset:4px}
@@ -990,51 +991,14 @@ dialog.sample-sheet{width:min(850px,calc(100% - 24px));margin:auto;border-radius
         <th scope="col" id="port-col">
           <h3>Portfolio Track</h3>
           <button class="sample-open" type="button" data-sheet="sh-art" aria-haspopup="dialog">
-            <svg class="sample-art" viewBox="0 0 560 310" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-              <rect width="560" height="310" rx="24" fill="#291322"/>
-              <circle cx="128" cy="202" r="103" fill="#682943"/><circle cx="463" cy="76" r="59" fill="#411b35"/>
-              <g transform="translate(103 32) rotate(-9 108 120)">
-                <rect width="215" height="244" rx="9" fill="#ffe9f0"/>
-                <path d="M0 161Q100 129 215 158V244H0Z" fill="#e96c9d"/>
-                <path d="M0 209Q102 171 215 197V244H0Z" fill="#71395e"/>
-                <text x="23" y="48" fill="#492744" font-size="22" font-weight="800" font-family="sans-serif">PORTFOLIO</text>
-                <g transform="translate(60 71)" fill="none" stroke="#9a4067" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M48 48V22m0 14C17 33 15 14 15 8c22 0 32 12 33 27 2-21 19-27 34-27-1 20-11 28-34 28ZM22 55h52l-8 32H30Z"/>
-                  <path d="M104 17q-12 17 0 21 12-4 0-21Z" fill="#c15e93" stroke="none"/>
-                </g>
-              </g>
-              <g transform="translate(299 69) rotate(11 80 101)">
-                <rect width="159" height="199" rx="8" fill="#f9edd9"/>
-                <path d="M18 46h123v69H18Z" fill="#e6ddf2"/>
-                <path d="m30 103 25-24 19 12 20-30 27 25" fill="none" stroke="#8c5aa5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                <text x="18" y="30" fill="#5e3d65" font-size="15" font-weight="750" font-family="sans-serif">โครงงานรดน้ำต้นไม้</text>
-                <text x="18" y="144" fill="#5e3d65" font-size="14" font-family="sans-serif">โจทย์ / สิ่งที่ทำ / ผลลัพธ์</text>
-                <path d="M18 159h121m-121 13h81" stroke="#b09bad" stroke-width="3" stroke-linecap="round"/>
-              </g>
-            </svg>
+            <img class="sample-art" src="img/pc/cut-portfolio.webp" alt="ภาพตัวอย่างหน้าพอร์ตและการซ้อมสัมภาษณ์" width="1226" height="777">
             <span class="sample-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>ขยายภาพพอร์ต</span>
           </button>
         </th>
         <th scope="col" id="game-col">
           <h3>Project Track</h3>
           <button class="sample-open" type="button" data-sheet="sh-art" aria-haspopup="dialog">
-            <svg class="sample-art" viewBox="0 0 560 310" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-              <rect width="560" height="310" rx="24" fill="#151d39"/>
-              <circle cx="387" cy="123" r="112" fill="#23315a"/><circle cx="165" cy="179" r="101" fill="#222c4c"/>
-              <g transform="translate(75 35) rotate(-5 202 120)">
-                <rect width="410" height="235" rx="12" fill="#dae9ff"/>
-                <rect x="13" y="13" width="384" height="209" rx="7" fill="#edf4ff"/>
-                <text x="26" y="43" fill="#283f70" font-size="20" font-weight="800" font-family="sans-serif">เกมสวนลอยฟ้า</text>
-                <path d="M60 116q40 37 47 29 40-32 79-12t74-50q25-20 59-4" fill="none" stroke="#8390c1" stroke-width="3" stroke-dasharray="5 6"/>
-                <g stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m43 111 40-20 42 20-42 25Z" fill="#8edac6" stroke="#317167"/><path d="m43 111 40 25 42-25-15 24-27 14-28-15Z" fill="#438a91" stroke="#317167"/>
-                  <path d="m139 149 43-23 45 22-44 26Z" fill="#9de3ad" stroke="#3a785e"/><path d="m139 149 44 25 44-26-11 24-33 17-31-17Z" fill="#5b9b85" stroke="#3a785e"/>
-                  <path d="m251 94 48-25 47 24-48 27Z" fill="#afb5ef" stroke="#555b9d"/><path d="m251 94 47 26 48-27-13 25-35 19-34-17Z" fill="#7777b2" stroke="#555b9d"/>
-                  <path d="M182 144v-25m0 13q-23 0-23-15 18 0 23 15 0-16 19-18-1 17-19 18Z" fill="#ffbf75" stroke="#608065"/>
-                </g>
-                <text x="30" y="206" fill="#344b81" font-size="15" font-family="sans-serif">เก็บเมล็ด • ปลูกต้นไม้ • เปิดพื้นที่ใหม่</text>
-              </g>
-            </svg>
+            <img class="sample-art" src="img/pc/cut-concept.webp" alt="ภาพตัวอย่างบอร์ดคอนเซ็ปต์เกม ฉาก ตัวละคร และแผนผังเกม" width="1559" height="924">
             <span class="sample-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>ขยายภาพคอนเซ็ปต์</span>
           </button>
         </th>
