@@ -640,6 +640,54 @@ dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0
 .s1 .d1{left:auto;right:-4px;top:-40px}
 .s1 .d2{right:auto;left:-6px}
 @media(max-width:734px){.ch-boy{width:84px;left:-6px;top:4px}.rd-head{padding-top:28px}}
+/* v22: picture only, sticker art, glowing dashed path, sheet details */
+.road{background:#ffe9e4}
+.rd-line .rl2{fill:none;stroke:#ff4d6d;stroke-width:5;stroke-dasharray:2 16;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,77,109,.9)) drop-shadow(0 0 14px rgba(255,77,109,.6))}
+.rd-line .rl1{display:none}
+.stop,.stop:nth-of-type(even){display:block;position:relative;margin:0 0 120px;padding:0}
+.stop::after{display:none}
+.pic2{position:relative;z-index:2;display:block;width:min(440px,84%);margin:0 auto;padding:0;border:0;background:none;cursor:pointer;border-radius:26px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 24px 50px rgba(120,30,50,.28);transform:rotate(-3deg);transition:transform .25s}
+.stop:nth-of-type(even) .pic2{transform:rotate(3deg)}
+.pic2:hover{transform:rotate(0) scale(1.02)}
+.pic2 img{width:100%;height:100%;object-fit:cover}
+.s3 .pic2{background:#1b1b2f}.s3 .pic2 img{object-fit:contain}
+.pic2 .ex{position:absolute;left:12px;bottom:12px;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:3px 9px;border-radius:999px}
+@media(min-width:735px){.stop.s1 .pic2,.stop.s3 .pic2{margin-left:10%}.stop.s2 .pic2,.stop.s4 .pic2{margin-left:auto;margin-right:10%}
+ .stop.s1 .tx,.stop.s3 .tx{margin-left:10%;width:min(440px,84%)}.stop.s2 .tx,.stop.s4 .tx{margin-left:auto;margin-right:10%;width:min(440px,84%)}}
+.stop .tx,.stop:nth-of-type(even) .tx{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 8px 0}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:46px;padding:0 6px 0 20px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff4d6d,#ff7a1a);color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(255,77,109,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.go i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#ff4d6d;transition:transform .25s}
+.go:hover i{transform:rotate(90deg)}
+.stk{position:absolute;z-index:3;height:auto;pointer-events:none;filter:drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 16px rgba(120,30,50,.25))}
+.stop .k1{width:150px;left:-6px;top:-70px;transform:rotate(-6deg)}
+.stop .k2{width:96px;right:2px;top:-30px;transform:rotate(12deg)}
+.stop .k3{width:70px;right:6%;top:58%;transform:rotate(-8deg)}
+.stop:nth-of-type(even) .k1{left:auto;right:-6px;transform:rotate(6deg)}
+.stop:nth-of-type(even) .k2{right:auto;left:4px;transform:rotate(-12deg)}
+.stop:nth-of-type(even) .k3{right:auto;left:6%}
+.goal .g1{width:120px;right:-20px;top:-100px}
+.sx2 .sx2-dt{margin:16px 6px 0;font-size:18px;font-weight:700;color:#ff4d6d}
+.sx2 .sx2-dt b{font-size:32px}
+.sx2 h3{margin-top:2px}
+.sx2-b{margin-top:8px}
+.sx2-b .zg2,.sx2-b .pt{margin-top:12px}
+@media(max-width:734px){
+  .stop,.stop:nth-of-type(even){margin-bottom:96px}
+  .stop .k1{width:110px;top:-56px}
+  .stop .k2{width:70px}
+  .stop .k3{width:52px}
+  .goal .g1{width:96px;right:-6px;top:-84px}
+}
+.sx2-b li{grid-template-columns:none!important;display:block!important;padding:0!important;border-top:0!important;font-size:inherit}
+.sx2-b .zg2 li{border:2px solid #f7c6d2!important}
+.sx2-b .pt li{display:flex!important;flex-direction:column}
+.sx2-b li::before{display:none!important}
+.s1 .k1{top:-24px!important}
+.sx2-b .pt{grid-template-columns:repeat(3,1fr)!important;gap:8px}
+.sx2-b .pt.c2x{grid-template-columns:1fr 1fr!important}
+.sx2-b .pt b{text-align:left;font-size:15px;margin-top:6px}
+.sx2-b .pt small{text-align:left}
+.sx2-b .cl{margin-top:18px}
 </style>
 </head>
 <body>
@@ -695,37 +743,65 @@ dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0
 </section>
 
 <section class="road" id="incamp">
-  <img class="dc ch-boy" src="img/pc/d-boy.png" alt="" loading="lazy">
   <div class="wrap c rd-head"><p class="rd-k">3 วันในค่าย</p><h2 class="h2">เส้นทางของน้อง</h2></div>
   <div class="rd" id="rd">
-    <svg class="rd-line" aria-hidden="true"><path class="rl1"/><path class="rl2"/></svg>
+    <svg class="rd-line" aria-hidden="true"><path class="rl2"/></svg>
     <article class="stop s1">
-      <img class="dc d1" src="img/pc/d-pad.png" alt="" loading="lazy"><img class="dc d2" src="img/pc/d-star.png" alt="" loading="lazy">
-      <div class="card"><div class="disc"><img src="img/pc/hv-2-opt.webp" alt="" loading="lazy"></div>
+      <img class="stk k1" src="img/pc/a-boy2.png" alt="" loading="lazy"><img class="stk k2" src="img/pc/a-pad.png" alt="" loading="lazy"><img class="stk k3" src="img/pc/a-star.png" alt="" loading="lazy">
+      <button class="pic2" type="button" data-sheet="sh-s1" aria-haspopup="dialog" aria-label="เข้าหมู่บ้านออนไลน์ ดูรายละเอียด"><img src="img/pc/hv-2-opt.webp" alt="" loading="lazy"></button>
       <div class="tx"><p class="dt"><b>4</b><span>ธ.ค.</span></p><h3>เข้าหมู่บ้านออนไลน์</h3>
-        <details class="more"><summary><span>ดูรายละเอียด</span><i aria-hidden="true"></i></summary><div class="mb"><ul class="zg2"><li><span class="zi"><img src="img/pc/z-project.jpg" alt="" loading="lazy"></span><b>Project Zone</b><span>ดูเกมที่เพื่อนคิดในค่าย</span></li><li><span class="zi"><img src="img/pc/z-portfolio.jpg" alt="" loading="lazy"></span><b>Portfolio Zone</b><span>เปิดดูพอร์ตของเพื่อน</span></li><li><span class="zi"><img src="img/pc/z-university.jpg" alt="" loading="lazy"></span><b>University Zone</b><span>ข้อมูลคณะและมหาลัย</span></li><li><span class="zi"><img src="img/pc/z-showcase.jpg" alt="" loading="lazy"></span><b>Showcase Zone</b><span>ดูผลงานเด่นของ Hamster Hub</span></li></ul><p class="zq">ระหว่างค่ายมีภารกิจให้ทำ รับไอเทมในหมู่บ้าน</p></div></details></div></div>
+        <button class="go" type="button" data-sheet="sh-s1" aria-haspopup="dialog">ดูรายละเอียด<i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div>
     </article>
     <article class="stop s2">
-      <img class="dc d1" src="img/pc/d-cap.png" alt="" loading="lazy"><img class="dc d2" src="img/pc/d-heart.png" alt="" loading="lazy">
-      <div class="card"><div class="disc"><img src="img/pc/seniors-fan.jpg" alt="" loading="lazy"></div>
+      <img class="stk k1" src="img/pc/a-girl1.png" alt="" loading="lazy"><img class="stk k2" src="img/pc/a-cap.png" alt="" loading="lazy">
+      <button class="pic2" type="button" data-sheet="sh-s2" aria-haspopup="dialog" aria-label="คุยกับรุ่นพี่มหาลัย ดูรายละเอียด"><img src="img/pc/seniors-fan.jpg" alt="" loading="lazy"></button>
       <div class="tx"><p class="dt"><b>ทุกคืน</b><span>19:00</span></p><h3>คุยกับรุ่นพี่มหาลัย</h3>
-        <details class="more"><summary><span>ดูรายละเอียด</span><i aria-hidden="true"></i></summary><div class="mb"><ul class="pt c3"><li><span class="pi"><img src="img/pc/university-lecture-hall.webp" alt="" loading="lazy"></span><small>4 ธ.ค. 19:30</small><b>รู้จักคณะ</b></li><li><span class="pi"><img src="img/pc/senior-port.jpg" alt="" loading="lazy"></span><small>5 ธ.ค. 19:00</small><b>ดูพอร์ตจริง</b></li><li><span class="pi"><img src="img/hl-seniors2.jpg" alt="" loading="lazy"></span><small>6 ธ.ค. 19:00</small><b>ถามรุ่นพี่</b></li></ul></div></details></div></div>
+        <button class="go" type="button" data-sheet="sh-s2" aria-haspopup="dialog">ดูรายละเอียด<i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div>
     </article>
     <article class="stop s3">
-      <img class="dc d1" src="img/pc/d-book.png" alt="" loading="lazy"><img class="dc d2" src="img/pc/d-pencil.png" alt="" loading="lazy">
-      <div class="card"><div class="disc"><img src="img/pc/tracks-both.jpg" alt="" loading="lazy"><span class="ex">ภาพตัวอย่าง</span></div>
+      <img class="stk k1" src="img/pc/a-girl2.png" alt="" loading="lazy"><img class="stk k2" src="img/pc/a-books.png" alt="" loading="lazy"><img class="stk k3" src="img/pc/a-laptop.png" alt="" loading="lazy">
+      <button class="pic2" type="button" data-sheet="sh-s3" aria-haspopup="dialog" aria-label="ลงมือทำพอร์ตหรือคอนเซ็ปเกม ดูรายละเอียด"><img src="img/pc/tracks-both.jpg" alt="" loading="lazy"><span class="ex">ภาพตัวอย่าง</span></button>
       <div class="tx"><p class="dt"><b>5</b><span>ธ.ค.</span></p><h3>ลงมือทำพอร์ตหรือคอนเซ็ปเกม</h3>
-        <details class="more"><summary><span>ดูรายละเอียด</span><i aria-hidden="true"></i></summary><div class="mb"><p class="cl">Portfolio Track ได้พอร์ต 1 เล่ม</p><ul class="pt"><li><span class="pi"><img src="img/pf-sop.webp" alt="" loading="lazy" style="object-position:50% 8%"></span><b>เขียน SOP</b></li><li><span class="pi"><img src="img/pf-content.webp" alt="" loading="lazy" style="object-position:20% 10%"></span><b>จัดหน้าพอร์ต</b></li><li><span class="pi"><img src="img/pf-interview.webp" alt="" loading="lazy"></span><b>ซ้อมสัมภาษณ์</b></li></ul><p class="cl">Project Track ได้คอนเซ็ปเกม</p><ul class="pt"><li><span class="pi"><img src="img/pc/ideas-board.webp" alt="" loading="lazy"></span><b>คิดไอเดียเกม</b></li><li><span class="pi"><img src="img/cc-level.webp" alt="" loading="lazy"></span><b>ออกแบบด่าน</b></li><li><span class="pi"><img src="img/cc-loop.webp" alt="" loading="lazy"></span><b>วางระบบเกม</b></li></ul><p class="exn">ภาพในกรอบเล็กเป็นภาพตัวอย่าง</p></div></details></div></div>
+        <button class="go" type="button" data-sheet="sh-s3" aria-haspopup="dialog">ดูรายละเอียด<i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div>
     </article>
     <article class="stop s4">
-      <img class="dc d1" src="img/pc/d-heart.png" alt="" loading="lazy"><img class="dc d2" src="img/pc/d-star.png" alt="" loading="lazy">
-      <div class="card"><div class="disc"><img src="img/pc/booth.webp" alt="" loading="lazy"><span class="ex">ภาพตัวอย่าง</span></div>
+      <img class="stk k1" src="img/pc/a-boy1.png" alt="" loading="lazy"><img class="stk k2" src="img/pc/a-earring.png" alt="" loading="lazy"><img class="stk k3" src="img/pc/a-star.png" alt="" loading="lazy">
+      <button class="pic2" type="button" data-sheet="sh-s4" aria-haspopup="dialog" aria-label="เปิดบูธโชว์ผลงาน ดูรายละเอียด"><img src="img/pc/booth.webp" alt="" loading="lazy"><span class="ex">ภาพตัวอย่าง</span></button>
       <div class="tx"><p class="dt"><b>6</b><span>ธ.ค.</span></p><h3>เปิดบูธโชว์ผลงาน</h3>
-        <details class="more"><summary><span>ดูรายละเอียด</span><i aria-hidden="true"></i></summary><div class="mb"><ul class="pt c2x"><li><span class="pi"><img src="img/g-learn.jpg" alt="" loading="lazy"></span><small>15:00</small><b>ส่งงาน</b></li><li><span class="pi"><img src="img/pc/pitch-stage.webp" alt="" loading="lazy"></span><small>16:00</small><b>โชว์งานที่บูธ</b></li></ul></div></details></div></div>
+        <button class="go" type="button" data-sheet="sh-s4" aria-haspopup="dialog">ดูรายละเอียด<i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div>
     </article>
-    <div class="goal"><img class="dc ch-girl" src="img/pc/d-girl.png" alt="" loading="lazy"><span>เส้นชัย</span><b>พอร์ต 1 เล่ม<br>หรือ คอนเซ็ปเกม 1 ชิ้น</b></div>
+    <div class="goal"><img class="stk g1" src="img/pc/a-girl2.png" alt="" loading="lazy"><span>เส้นชัย</span><b>พอร์ต 1 เล่ม<br>หรือ คอนเซ็ปเกม 1 ชิ้น</b></div>
   </div>
 </section>
+<dialog class="sheet sx2" id="sh-s1" aria-labelledby="sh-s1-t"><div class="in">
+  <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="sh-hero"><img src="img/pc/hv-2-opt.webp" alt=""></div>
+  <p class="sx2-dt"><b>4</b> ธ.ค.</p>
+  <h3 id="sh-s1-t">เข้าหมู่บ้านออนไลน์</h3>
+  <div class="sx2-b"><ul class="zg2"><li><span class="zi"><img src="img/pc/z-project.jpg" alt="" loading="lazy"></span><b>Project Zone</b><span>ดูเกมที่เพื่อนคิดในค่าย</span></li><li><span class="zi"><img src="img/pc/z-portfolio.jpg" alt="" loading="lazy"></span><b>Portfolio Zone</b><span>เปิดดูพอร์ตของเพื่อน</span></li><li><span class="zi"><img src="img/pc/z-university.jpg" alt="" loading="lazy"></span><b>University Zone</b><span>ข้อมูลคณะและมหาลัย</span></li><li><span class="zi"><img src="img/pc/z-showcase.jpg" alt="" loading="lazy"></span><b>Showcase Zone</b><span>ดูผลงานเด่นของ Hamster Hub</span></li></ul><p class="zq">ระหว่างค่ายมีภารกิจให้ทำ รับไอเทมในหมู่บ้าน</p></div>
+</div></dialog>
+<dialog class="sheet sx2" id="sh-s2" aria-labelledby="sh-s2-t"><div class="in">
+  <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="sh-hero"><img src="img/pc/seniors-fan.jpg" alt=""></div>
+  <p class="sx2-dt"><b>ทุกคืน</b> 19:00</p>
+  <h3 id="sh-s2-t">คุยกับรุ่นพี่มหาลัย</h3>
+  <div class="sx2-b"><ul class="pt c3"><li><span class="pi"><img src="img/pc/university-lecture-hall.webp" alt="" loading="lazy"></span><small>4 ธ.ค. 19:30</small><b>รู้จักคณะ</b></li><li><span class="pi"><img src="img/pc/senior-port.jpg" alt="" loading="lazy"></span><small>5 ธ.ค. 19:00</small><b>ดูพอร์ตจริง</b></li><li><span class="pi"><img src="img/hl-seniors2.jpg" alt="" loading="lazy"></span><small>6 ธ.ค. 19:00</small><b>ถามรุ่นพี่</b></li></ul></div>
+</div></dialog>
+<dialog class="sheet sx2" id="sh-s3" aria-labelledby="sh-s3-t"><div class="in">
+  <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="sh-hero"><img src="img/pc/tracks-both.jpg" alt=""></div>
+  <p class="sx2-dt"><b>5</b> ธ.ค.</p>
+  <h3 id="sh-s3-t">ลงมือทำพอร์ตหรือคอนเซ็ปเกม</h3>
+  <div class="sx2-b"><p class="cl">Portfolio Track ได้พอร์ต 1 เล่ม</p><ul class="pt"><li><span class="pi"><img src="img/pf-sop.webp" alt="" loading="lazy" style="object-position:50% 8%"></span><b>เขียน SOP</b></li><li><span class="pi"><img src="img/pf-content.webp" alt="" loading="lazy" style="object-position:20% 10%"></span><b>จัดหน้าพอร์ต</b></li><li><span class="pi"><img src="img/pf-interview.webp" alt="" loading="lazy"></span><b>ซ้อมสัมภาษณ์</b></li></ul><p class="cl">Project Track ได้คอนเซ็ปเกม</p><ul class="pt"><li><span class="pi"><img src="img/pc/ideas-board.webp" alt="" loading="lazy"></span><b>คิดไอเดียเกม</b></li><li><span class="pi"><img src="img/cc-level.webp" alt="" loading="lazy"></span><b>ออกแบบด่าน</b></li><li><span class="pi"><img src="img/cc-loop.webp" alt="" loading="lazy"></span><b>วางระบบเกม</b></li></ul><p class="exn">ภาพในกรอบเล็กเป็นภาพตัวอย่าง</p></div>
+</div></dialog>
+<dialog class="sheet sx2" id="sh-s4" aria-labelledby="sh-s4-t"><div class="in">
+  <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="sh-hero"><img src="img/pc/booth.webp" alt=""></div>
+  <p class="sx2-dt"><b>6</b> ธ.ค.</p>
+  <h3 id="sh-s4-t">เปิดบูธโชว์ผลงาน</h3>
+  <div class="sx2-b"><ul class="pt c2x"><li><span class="pi"><img src="img/g-learn.jpg" alt="" loading="lazy"></span><small>15:00</small><b>ส่งงาน</b></li><li><span class="pi"><img src="img/pc/pitch-stage.webp" alt="" loading="lazy"></span><small>16:00</small><b>โชว์งานที่บูธ</b></li></ul></div>
+</div></dialog>
+
 
 <section class="sec light" id="schedule" style="background:#fff">
   <div class="wrap">
@@ -845,7 +921,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
  let x0=null;const w=$('.bns');w.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});w.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?1:0);x0=null;});}
 /* road: thick road that swings side to side between the cards */
 {const rd=$('#rd');if(rd){const P=$$('.rd-line path',rd),svg=$('.rd-line',rd);
- const draw=()=>{const R=rd.getBoundingClientRect(),W=R.width;const pts=$$('.card',rd).map(d=>{const b=d.getBoundingClientRect();return[b.left-R.left+b.width/2,b.top-R.top+b.height/2];});
+ const draw=()=>{const R=rd.getBoundingClientRect(),W=R.width;const pts=$$('.pic2',rd).map(d=>{const b=d.getBoundingClientRect();return[b.left-R.left+b.width/2,b.top-R.top+b.height/2];});
   const g=$('.goal',rd).getBoundingClientRect();pts.push([W/2,g.top-R.top+20]);
   let d=`M${pts[0][0]} 0 L${pts[0][0]} ${pts[0][1]}`;
   for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];const side=i%2?W*.04:W*.96;d+=` C${side} ${b},${side} ${e},${c} ${e}`;}
