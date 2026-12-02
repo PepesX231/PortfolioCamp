@@ -652,6 +652,14 @@ html.top .tabbar .ind{opacity:0}
  .wall img{flex:0 0 40%;scroll-snap-align:start}
 }
 #seniors .mc-m:has(img[src*="seniors-fan"]),#seniors .mc-m:has(img[src*="senior-port"]){background:#000}
+.hpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1000px;margin:36px auto 0;padding:0 16px}
+.hp{display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;color:#f5f5f7;cursor:pointer;text-align:center}
+.hp img{width:100%;height:auto;display:block}
+.hp .q{margin-top:10px;font-size:14px;color:#a1a1a6}
+.hp b{margin-top:2px;font-size:20px;font-weight:600;color:#ff9f43;line-height:1.3}
+.hp .more{margin-top:12px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#2c2c2e;color:#f5f5f7;font-size:15px}
+.hp:focus-visible{outline:3px solid #2997ff;outline-offset:4px;border-radius:12px}
+@media(min-width:735px){.hpick{gap:32px}.hp b{font-size:28px}}
 </style>
 </head>
 <body>
@@ -670,9 +678,12 @@ html.top .tabbar .ind{opacity:0}
 <section class="hero" id="hero">
   
   <p class="t-eye">Hamster Hub Portfolio Camp for TCAS 1</p>
-  <h1 class="t-hero"><span>ได้ผลงานไว้ยื่น TCAS</span><span class="g">ใน 3 วัน</span></h1>
-  <p class="sub">มีผลงานแล้ว ได้พอร์ต 1 เล่ม<br>ยังไม่มีผลงาน ได้คอนเซ็ปเกม 1 ชิ้น<br><span style="font-size:18px;color:#86868b">4–6 ธ.ค. 2569 ออนไลน์ 190 บาท</span></p>
-  <div class="clips" aria-label="ผลงานจากค่ายที่ผ่านมา"><figure><video autoplay src="img/pc/sc-apocalypse-building.mp4" poster="img/pc/sc-apocalypse-building.webp" muted loop playsinline preload="metadata" aria-label="คลิปผลงานจากค่ายที่ผ่านมา"></video></figure><figure><video autoplay src="img/pc/sc-tlaman.mp4" poster="img/pc/sc-tlaman.webp" muted loop playsinline preload="metadata" aria-label="คลิปผลงานจากค่ายที่ผ่านมา"></video></figure><figure><video autoplay src="img/pc/sc-heart-of-remember.mp4" poster="img/pc/sc-heart-of-remember.webp" muted loop playsinline preload="metadata" aria-label="คลิปผลงานจากค่ายที่ผ่านมา"></video></figure><figure><video autoplay src="img/pc/sc-hydrosaur.mp4" poster="img/pc/sc-hydrosaur.webp" muted loop playsinline preload="metadata" aria-label="คลิปผลงานจากค่ายที่ผ่านมา"></video></figure></div><p class="clip-src">ผลงานจริงของน้องในค่ายที่ผ่านมา</p>
+  <h1 class="t-hero"><span>เส้นทาง TCAS 1</span><span class="g">ใน 3 วัน</span></h1>
+  <p class="sub">4–6 ธ.ค. 2569 ออนไลน์ 190 บาท</p>
+  <div class="hpick" id="tracks">
+    <button class="hp" type="button" data-sheet="sh-tpf" aria-haspopup="dialog" aria-expanded="false" aria-label="Portfolio Track ดูรายละเอียด"><img src="img/pc/hero-portfolio.jpg" alt=""><span class="q">มีผลงานแล้ว</span><b>ได้พอร์ต 1 เล่ม</b><span class="more">ดูรายละเอียด +</span></button>
+    <button class="hp" type="button" data-sheet="sh-tpj" aria-haspopup="dialog" aria-expanded="false" aria-label="Project Track ดูรายละเอียด"><img src="img/pc/hero-concept.jpg" alt=""><span class="q">ยังไม่มีผลงาน</span><b>ได้คอนเซ็ปเกม 1 ชิ้น</b><span class="more">ดูรายละเอียด +</span></button>
+  </div>
 </section>
 
 <section class="sec alt" id="benefits">
@@ -684,17 +695,6 @@ html.top .tabbar .ind{opacity:0}
 <article class="sc hc"><p class="hc-t"><b>บูธโชว์ผลงาน</b> วันสุดท้ายของค่าย</p><div class="hc-m"><img src="img/pc/booth.webp" alt="" loading="lazy"></div></article></div>
   <div class="vw sarrows"><button class="ar" data-d="-1" aria-label="ก่อนหน้า"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ar" data-d="1" aria-label="ถัดไป"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </section>
-
-<section class="sec" id="tracks" aria-label="เลือกทาง">
-  <div class="vw">
-    <div class="pics">
-      <button class="pic" type="button" data-sheet="sh-tpf" aria-haspopup="dialog" aria-expanded="false" aria-label="Portfolio Track ดูรายละเอียด"><img src="img/pc/track-portfolio.jpg" alt="" loading="lazy"><span class="cap"><span class="ct"><span class="k">Portfolio Track</span><span class="t">มีผลงานแล้ว ได้พอร์ต 1 เล่ม</span></span><span class="cta-go">ดูรายละเอียด <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></span></button>
-      <button class="pic" type="button" data-sheet="sh-tpj" aria-haspopup="dialog" aria-expanded="false" aria-label="Project Track ดูรายละเอียด"><img src="img/pc/track-concept.jpg" alt="" loading="lazy"><span class="pic-tag">ภาพตัวอย่าง</span><span class="cap"><span class="ct"><span class="k">Project Track</span><span class="t">ยังไม่มีผลงาน ได้คอนเซ็ปเกม 1 ชิ้น</span></span><span class="cta-go">ดูรายละเอียด <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></span></button>
-    </div>
-  </div>
-</section>
-
-
 
 <section class="sec dark story" id="showcase">
   <div class="vw"><div class="lock"><h2 class="t-sec">เกมที่น้อง<span style="white-space:nowrap"> Hamster Hub </span>ทำเอง</h2></div></div>
