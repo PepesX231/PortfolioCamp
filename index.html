@@ -789,6 +789,10 @@ dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0
 .fl2 img{aspect-ratio:3/2.2}
 .fl2.pk img,.fl2.bl img{transform:scale(1.02) rotate(var(--r))}
 .fl2:hover img{transform:scale(1.06) rotate(0)}
+.s2 .pic2,.s3 .pic2{background:none!important;border-radius:0;overflow:visible;box-shadow:none;aspect-ratio:auto}
+.s2 .pic2 img,.s3 .pic2 img{height:auto;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(120,30,50,.25))}
+.s2 .pic2 .ex,.s3 .pic2 .ex{bottom:-4px}
+.sh-hero.cut{background:#fff4f1}.sh-hero.cut img{object-fit:contain;padding:10px}
 </style>
 </head>
 <body>
@@ -849,13 +853,13 @@ dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0
     </article>
     <article class="stop s2">
       <img class="stk k1" src="img/pc/a-girl1.png" alt="" loading="lazy"><img class="stk k2" src="img/pc/a-cap.png" alt="" loading="lazy">
-      <button class="pic2" type="button" data-sheet="sh-s2" aria-haspopup="dialog" aria-label="คุยกับรุ่นพี่มหาลัย ดูรายละเอียด"><img src="img/pc/seniors-fan.jpg" alt="" loading="lazy"></button>
+      <button class="pic2" type="button" data-sheet="sh-s2" aria-haspopup="dialog" aria-label="คุยกับรุ่นพี่มหาลัย ดูรายละเอียด"><img src="img/pc/cut-seniors.webp" alt="" loading="lazy"></button>
       <div class="tx"><p class="dt"><b>ทุกคืน</b><span>19:00</span></p><h3>คุยกับรุ่นพี่มหาลัย</h3>
         <button class="go" type="button" data-sheet="sh-s2" aria-haspopup="dialog">ดูรายละเอียด<i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div>
     </article>
     <article class="stop s3">
       <img class="stk k1" src="img/pc/a-girl2.png" alt="" loading="lazy"><img class="stk k2" src="img/pc/a-books.png" alt="" loading="lazy"><img class="stk k3" src="img/pc/a-laptop.png" alt="" loading="lazy">
-      <button class="pic2" type="button" data-sheet="sh-s3" aria-haspopup="dialog" aria-label="ลงมือทำพอร์ตหรือคอนเซ็ปเกม ดูรายละเอียด"><img src="img/pc/tracks-both.jpg" alt="" loading="lazy"><span class="ex">ภาพตัวอย่าง</span></button>
+      <button class="pic2" type="button" data-sheet="sh-s3" aria-haspopup="dialog" aria-label="ลงมือทำพอร์ตหรือคอนเซ็ปเกม ดูรายละเอียด"><img src="img/pc/cut-tracks.webp" alt="" loading="lazy"><span class="ex">ภาพตัวอย่าง</span></button>
       <div class="tx"><p class="dt"><b>5</b><span>ธ.ค.</span></p><h3>ลงมือทำพอร์ตหรือคอนเซ็ปเกม</h3>
         <button class="go" type="button" data-sheet="sh-s3" aria-haspopup="dialog">ดูรายละเอียด<i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div>
     </article>
@@ -877,14 +881,14 @@ dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0
 </div></dialog>
 <dialog class="sheet sx2" id="sh-s2" aria-labelledby="sh-s2-t"><div class="in">
   <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <div class="sh-hero"><img src="img/pc/seniors-fan.jpg" alt=""></div>
+  <div class="sh-hero cut"><img src="img/pc/cut-seniors.webp" alt=""></div>
   <p class="sx2-dt"><b>ทุกคืน</b> 19:00</p>
   <h3 id="sh-s2-t">คุยกับรุ่นพี่มหาลัย</h3>
   <div class="sx2-b"><ul class="pt c3"><li><span class="pi"><img src="img/pc/university-lecture-hall.webp" alt="" loading="lazy"></span><small>4 ธ.ค. 19:30</small><b>รู้จักคณะ</b></li><li><span class="pi"><img src="img/pc/senior-port.jpg" alt="" loading="lazy"></span><small>5 ธ.ค. 19:00</small><b>ดูพอร์ตจริง</b></li><li><span class="pi"><img src="img/hl-seniors2.jpg" alt="" loading="lazy"></span><small>6 ธ.ค. 19:00</small><b>ถามรุ่นพี่</b></li></ul></div>
 </div></dialog>
 <dialog class="sheet sx2" id="sh-s3" aria-labelledby="sh-s3-t"><div class="in">
   <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <div class="sh-hero"><img src="img/pc/tracks-both.jpg" alt=""></div>
+  <div class="sh-hero cut"><img src="img/pc/cut-tracks.webp" alt=""></div>
   <p class="sx2-dt"><b>5</b> ธ.ค.</p>
   <h3 id="sh-s3-t">ลงมือทำพอร์ตหรือคอนเซ็ปเกม</h3>
   <div class="sx2-b"><p class="cl">Portfolio Track ได้พอร์ต 1 เล่ม</p><ul class="pt"><li><span class="pi"><img src="img/pf-sop.webp" alt="" loading="lazy" style="object-position:50% 8%"></span><b>เขียน SOP</b></li><li><span class="pi"><img src="img/pf-content.webp" alt="" loading="lazy" style="object-position:20% 10%"></span><b>จัดหน้าพอร์ต</b></li><li><span class="pi"><img src="img/pf-interview.webp" alt="" loading="lazy"></span><b>ซ้อมสัมภาษณ์</b></li></ul><p class="cl">Project Track ได้คอนเซ็ปเกม</p><ul class="pt"><li><span class="pi"><img src="img/pc/ideas-board.webp" alt="" loading="lazy"></span><b>คิดไอเดียเกม</b></li><li><span class="pi"><img src="img/cc-level.webp" alt="" loading="lazy"></span><b>ออกแบบด่าน</b></li><li><span class="pi"><img src="img/cc-loop.webp" alt="" loading="lazy"></span><b>วางระบบเกม</b></li></ul><p class="exn">ภาพในกรอบเล็กเป็นภาพตัวอย่าง</p></div>
