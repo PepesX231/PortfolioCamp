@@ -457,6 +457,15 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
 .zg2 li>span:last-child{display:block;padding:2px 12px 12px;font-size:14px;color:var(--mute-l)}
 .zq{margin-top:12px;font-size:15px;color:var(--mute-l)}
 @media(max-width:734px){.zg2 b{font-size:15px}.zg2 li>span:last-child{font-size:13px}}
+/* v17: no track tag in banners (switch already says it); sheets match the chunky style */
+.bn-ttl .out{margin-top:0;font-size:44px}
+@media(max-width:734px){.bn-ttl .out{font-size:30px}}
+.sheet{border:3px solid #000}
+.sheet .th{border:2px solid #000;box-shadow:2px 2px 0 #000}
+.sheet .get{border:2px solid #000;box-shadow:4px 4px 0 var(--orange);background:#fff4e8}
+.sheet .btn{background:var(--orange);border:3px solid #000;border-radius:14px;box-shadow:4px 4px 0 #000;font-weight:800;min-height:56px}
+.sheet .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.sheet .x{border:2px solid #000}
 </style>
 </head>
 <body>
@@ -478,13 +487,13 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
   </div>
   <div class="bns">
     <div class="bn pf" id="bn-pf" role="tabpanel">
-      <span class="bn-ttl"><span class="nm">Portfolio Track</span><span class="out"><img src="img/pc/tcas70.webp" alt="TCAS 70">ได้พอร์ต 1 เล่ม</span></span><div class="bn-art"><img src="img/pc/board-portfolio.jpg" alt=""><span class="co" style="left:30%;top:51%">ซ้อมสัมภาษณ์กับกรรมการ</span><span class="co" style="left:58%;top:25%">จัดหน้าพอร์ต</span><span class="co" style="left:70%;top:65%">เขียน SOP</span>
+      <span class="bn-ttl"><span class="out"><img src="img/pc/tcas70.webp" alt="TCAS 70">ได้พอร์ต 1 เล่ม</span></span><div class="bn-art"><img src="img/pc/board-portfolio.jpg" alt=""><span class="co" style="left:30%;top:51%">ซ้อมสัมภาษณ์กับกรรมการ</span><span class="co" style="left:58%;top:25%">จัดหน้าพอร์ต</span><span class="co" style="left:70%;top:65%">เขียน SOP</span>
         <span class="ex">ภาพตัวอย่าง</span>
       </div>
       <button class="bn-q" type="button" data-sheet="sh-pf" aria-haspopup="dialog"><span>มีผลงานแล้ว แต่ยังไม่มีพอร์ต?</span><i>ดูรายละเอียด <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></button>
     </div>
     <div class="bn pj" id="bn-pj" role="tabpanel" hidden>
-      <span class="bn-ttl"><span class="nm">Project Track</span><span class="out">ได้คอนเซ็ปเกม 1 ชิ้น</span></span><div class="bn-art"><img src="img/pc/board-concept.jpg" alt=""><span class="co" style="left:18%;top:34%">ออกแบบด่าน</span><span class="co" style="left:22%;top:80%">ออกแบบตัวละคร</span><span class="co" style="left:62%;top:60%">วางระบบเกม</span>
+      <span class="bn-ttl"><span class="out">ได้คอนเซ็ปเกม 1 ชิ้น</span></span><div class="bn-art"><img src="img/pc/board-concept.jpg" alt=""><span class="co" style="left:18%;top:34%">ออกแบบด่าน</span><span class="co" style="left:22%;top:80%">ออกแบบตัวละคร</span><span class="co" style="left:62%;top:60%">วางระบบเกม</span>
         <span class="ex">ภาพตัวอย่าง</span>
       </div>
       <button class="bn-q" type="button" data-sheet="sh-pj" aria-haspopup="dialog"><span>ยังไม่มีผลงาน อยากคิดเกม?</span><i>ดูรายละเอียด <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></button>
