@@ -353,6 +353,49 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
 .ls b{display:block;font-size:17px;color:var(--ink)}
 .price .pwhen{margin-top:16px;font-size:19px;color:var(--mute-d)}
 .st .mb .pt.c2x{grid-template-columns:1fr 1fr}
+/* v14 hero: switch + one banner (client ref) */
+.sw{display:flex;align-items:stretch;max-width:560px;margin:28px auto 0;padding:6px;background:#1c1c1e;border-radius:16px;position:relative}
+.sw button{flex:1;min-height:52px;border:0;border-radius:12px;background:none;color:var(--mute-d);font-size:19px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.sw button[aria-selected="true"]{background:var(--orange);color:#fff}
+.sw-or{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:4px 8px;border-radius:6px;background:#fff;color:#000;font-size:13px;font-weight:700;pointer-events:none}
+.bns{max-width:720px;margin:16px auto 0;padding:0 var(--pad)}
+.bn{border-radius:24px;overflow:hidden;background:#111;text-align:left}
+.bn-art{position:relative;aspect-ratio:16/12}
+.bn-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bn.pf .bn-art::before,.bn.pj .bn-art::before{content:"";position:absolute;inset:0 0 auto;height:46%;z-index:1}
+.bn.pf .bn-art::before{background:linear-gradient(180deg,rgba(255,250,244,.97),rgba(255,250,244,.85) 55%,rgba(255,250,244,0))}
+.bn.pj .bn-art::before{background:linear-gradient(180deg,rgba(0,0,0,.88),rgba(0,0,0,.6) 55%,rgba(0,0,0,0))}
+.bn-ttl{position:absolute;left:20px;top:18px;right:20px;z-index:2}
+.bn-ttl .nm{display:inline-block;padding:4px 10px;border-radius:6px;background:var(--orange);color:#fff;font-size:14px;font-weight:700}
+.bn-ttl .out{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:40px;line-height:1.1;font-weight:700}
+.bn.pf .out{color:var(--ink)}.bn.pj .out{color:#fff}
+.bn-ttl .out img{height:1.2em;width:auto}
+.co{position:absolute;z-index:2;transform:translateY(-50%);display:flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:8px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+.co::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--orange)}
+.bn .tag{position:absolute;right:12px;bottom:12px;z-index:2}
+.bn-q span{white-space:nowrap}
+.bn-q{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:12px 20px;border:0;background:var(--orange);color:#fff;font-size:19px;font-weight:700;text-align:left;cursor:pointer}
+.bn-q i{flex:none;display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:15px;font-weight:600;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.18)}
+.hero-btn{margin-top:24px;min-width:260px}
+/* zone tiles */
+.zg{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zg li{padding:16px;border-radius:18px;background:var(--paper)}
+.zg svg{color:var(--orange);display:block}
+.zg b{display:block;margin-top:10px;font-size:17px;color:var(--ink)}
+.zg span{display:block;margin-top:2px;font-size:14px;color:var(--mute-l)}
+@media(max-width:734px){
+  .sw{margin:22px 16px 0}
+  .sw button{font-size:17px;min-height:48px}
+  .bns{padding:0 16px;margin-top:12px}
+  .bn{border-radius:20px}
+  .bn-art{aspect-ratio:4/4}
+  .bn-ttl{left:14px;top:14px}
+  .bn-ttl .out{font-size:28px}
+  .co{font-size:12px;padding:5px 9px 5px 7px}
+  .co::before{width:8px;height:8px}
+  .bn-q{font-size:16px;padding:10px 14px;min-height:56px}
+  .bn-q i{font-size:13px;padding:6px 10px}
+}
 </style>
 </head>
 <body>
@@ -367,17 +410,30 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
 <section class="hero" id="hero">
   <h1><span>เส้นทาง TCAS 1</span><span class="o">ใน 3 วัน</span></h1>
   <p class="meta">4–6 ธ.ค. ออนไลน์ 190 บาท</p>
-  <div class="tracks" id="tracks">
-    <button class="tk" type="button" data-sheet="sh-pf" aria-haspopup="dialog" aria-label="Portfolio Track ได้พอร์ต 1 เล่ม ดูรายละเอียด">
-      <img src="img/pc/hero-portfolio.jpg" alt="">
-      <span class="pick"><small>มีผลงานแล้ว</small><b>ได้พอร์ต 1 เล่ม</b><i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></span>
-    </button>
-    <button class="tk" type="button" data-sheet="sh-pj" aria-haspopup="dialog" aria-label="Project Track ได้คอนเซ็ปเกม ดูรายละเอียด">
-      <img src="img/pc/hero-concept.jpg" alt="">
-      <span class="pick"><small>ยังไม่มีผลงาน</small><b>ได้คอนเซ็ปเกม</b><i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></span>
-    </button>
+  <div class="sw" role="tablist" aria-label="เลือกทาง" id="tracks">
+    <button role="tab" aria-selected="true" aria-controls="bn-pf" data-i="0">Portfolio</button>
+    <span class="sw-or" aria-hidden="true">หรือ</span>
+    <button role="tab" aria-selected="false" aria-controls="bn-pj" data-i="1" tabindex="-1">Project</button>
   </div>
-  <a class="btn hero-btn" href="https://www.hamsterhub.co/portcamp">สมัครค่าย</a>
+  <div class="bns">
+    <div class="bn pf" id="bn-pf" role="tabpanel">
+      <div class="bn-art"><img src="img/pc/board-portfolio.jpg" alt="">
+        <span class="bn-ttl"><span class="nm">Portfolio Track</span><span class="out"><img src="img/pc/tcas70.webp" alt="TCAS 70">ได้พอร์ต 1 เล่ม</span></span>
+        <span class="co" style="left:30%;top:62%">ซ้อมสัมภาษณ์กับกรรมการ</span><span class="co" style="left:58%;top:44%">จัดหน้าพอร์ต</span><span class="co" style="left:66%;top:74%">เขียน SOP</span>
+        <span class="tag">ภาพตัวอย่าง</span>
+      </div>
+      <button class="bn-q" type="button" data-sheet="sh-pf" aria-haspopup="dialog"><span>มีผลงานแล้ว แต่ยังไม่มีพอร์ต?</span><i>ดูรายละเอียด <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></button>
+    </div>
+    <div class="bn pj" id="bn-pj" role="tabpanel" hidden>
+      <div class="bn-art"><img src="img/pc/board-concept.jpg" alt="">
+        <span class="bn-ttl"><span class="nm">Project Track</span><span class="out">ได้คอนเซ็ปเกม 1 ชิ้น</span></span>
+        <span class="co" style="left:16%;top:46%">ออกแบบด่าน</span><span class="co" style="left:22%;top:76%">ออกแบบตัวละคร</span><span class="co" style="left:60%;top:58%">วางระบบเกม</span>
+        <span class="tag">ภาพตัวอย่าง</span>
+      </div>
+      <button class="bn-q" type="button" data-sheet="sh-pj" aria-haspopup="dialog"><span>ยังไม่มีผลงาน อยากคิดเกม?</span><i>ดูรายละเอียด <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></button>
+    </div>
+  </div>
+  <a class="btn hero-btn" href="https://www.hamsterhub.co/portcamp">สมัครค่าย 190 บาท</a>
 </section>
 
 <section class="sec" id="works">
@@ -406,7 +462,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
   <div class="wrap story">
     <article class="st">
       <div class="sm"><img src="img/pc/hv-2-opt.webp" alt="ภาพในเกม HamsVillage" loading="lazy"></div>
-      <div class="sx"><span class="when">ตลอด 3 วัน</span><h3>เรียนในหมู่บ้านออนไลน์</h3><details class="more"><summary><span>ดูรายละเอียด</span><i aria-hidden="true"></i></summary><div class="mb"><ul class="ls"><li><b>Project Zone</b>ดูเกมที่เพื่อนคิดในค่าย</li><li><b>Portfolio Zone</b>เปิดดูพอร์ตของเพื่อน</li><li><b>University Zone</b>ดูข้อมูลคณะและมหาลัย</li><li><b>ภารกิจ</b>ทำภารกิจระหว่างค่าย รับไอเทม</li></ul></div></details></div>
+      <div class="sx"><span class="when">ตลอด 3 วัน</span><h3>เรียนในหมู่บ้านออนไลน์</h3><details class="more"><summary><span>ดูรายละเอียด</span><i aria-hidden="true"></i></summary><div class="mb"><ul class="zg"><li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h4M8 7v4M15 10h.01M18 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="2" y="5" width="20" height="12" rx="5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Project Zone</b><span>ดูเกมที่เพื่อนคิด</span></li><li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><b>Portfolio Zone</b><span>เปิดดูพอร์ตเพื่อน</span></li><li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z M7 11v5c3 2 7 2 10 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><b>University Zone</b><span>ข้อมูลคณะและมหาลัย</span></li><li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><b>ภารกิจ</b><span>ทำภารกิจ รับไอเทม</span></li></ul></div></details></div>
     </article>
     <article class="st">
       <div class="sm dk"><img src="img/pc/seniors-fan.jpg" alt="โปสเตอร์รุ่นพี่ DEK69" loading="lazy"></div>
@@ -545,6 +601,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
  else if(/line\.me/.test(a.href))dataLayer.push({event:'line_click'});});
 /* seniors switch */
 {const T=$$('.seg button');T.forEach((t,i)=>t.addEventListener('click',()=>{T.forEach((b,k)=>{const on=k===i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});dispatchEvent(new Event('resize'));}));}
+/* hero switch */
+{const B=$$('.sw button');const go=i=>{B.forEach((b,k)=>{const on=k===i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});};
+ B.forEach((b,i)=>{b.addEventListener('click',()=>go(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=1-i;go(n);B[n].focus();}});});
+ let x0=null;const w=$('.bns');w.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});w.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?1:0);x0=null;});}
 </script>
 </body>
 </html>
