@@ -827,7 +827,8 @@ dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0
 .camp-intro h1{font-size:clamp(38px,7.8vw,112px)}
 .hero.camp-tracks{padding-top:clamp(36px,5vw,72px)}
 .camp-tracks::before{content:none}
-.camp-tracks .meta{margin-top:0}
+.camp-intro .meta{margin-top:clamp(18px,3vw,30px)}
+.camp-tracks #tracks{margin-top:0}
 .top .btn{min-height:44px;visibility:hidden}
 body.past .top .btn{visibility:visible}
 body.reg-in .top .btn{visibility:hidden}
@@ -869,13 +870,15 @@ body.reg-in .top .btn{visibility:hidden}
 
 <main>
 <section class="hero camp-intro" id="hero">
-  <h1><span>เส้นทาง TCAS 1</span><span class="o">ใน 3 วัน</span></h1>
+  <div class="camp-intro-content">
+    <h1><span>เส้นทาง TCAS 1</span><span class="o">ใน 3 วัน</span></h1>
+    <p class="meta">4–6 ธ.ค. 2569 <span>ออนไลน์ผ่าน Discord</span></p>
+    <a class="btn hero-btn" href="https://www.hamsterhub.co/portcamp">สมัครค่าย <span>190 บาท</span></a>
+    <p class="hero-offer">มา 3 คน เหลือคนละ 90 บาท</p>
+  </div>
 </section>
 
-<section class="hero camp-tracks" id="choose-track" aria-label="เลือก Track และสมัครค่าย">
-  <p class="meta">4–6 ธ.ค. 2569 <span>ออนไลน์ผ่าน Discord</span></p>
-  <a class="btn hero-btn" href="https://www.hamsterhub.co/portcamp">สมัครค่าย <span>190 บาท</span></a>
-  <p class="hero-offer">มา 3 คน เหลือคนละ 90 บาท</p>
+<section class="hero camp-tracks" id="choose-track" aria-label="เลือก Track">
   <div class="fls2" id="tracks">
     <button class="fl2 pk" type="button" data-sheet="sh-pf" aria-haspopup="dialog" aria-label="ดูรายละเอียด Portfolio Track" aria-describedby="portfolio-hook portfolio-summary">
       <span class="track-label">Portfolio Track</span>
