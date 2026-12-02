@@ -822,8 +822,6 @@ dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0
 @media(max-width:734px){.fls2{grid-template-columns:1fr}.or2{justify-self:center;margin:-10px 0;width:54px;height:54px;font-size:16px}}
 
 /* December camp content and registration */
-.hero-promise{margin:14px auto 0;padding:0 18px;font-size:clamp(17px,2.3vw,25px);font-weight:700;color:#fff}
-.hero-break{display:none}
 .top .btn{min-height:44px;visibility:hidden}
 body.past .top .btn{visibility:visible}
 body.reg-in .top .btn{visibility:hidden}
@@ -832,7 +830,8 @@ body.reg-in .top .btn{visibility:hidden}
 .hero-offer{margin:11px 0 0;color:#ffd8bd;font-size:15px;font-weight:700}
 #tracks{align-items:start;margin-top:42px}
 #tracks .track-label{color:#eee;font-size:14px;font-weight:700}
-#tracks .out{margin:4px 0 16px;font-size:clamp(23px,3vw,36px)}
+#tracks .out{margin:5px 0 8px;font-size:clamp(23px,2.3vw,30px);text-wrap:balance}
+.track-summary{display:block;max-width:29ch;margin:0 auto 16px;color:#ddd;font-size:16px;line-height:1.5;text-wrap:pretty}
 #tracks .pw{flex:1}
 #tracks .cta2{min-height:46px;margin-top:8px;animation:none;background:#151515;color:#fff;border:1px solid #777;box-shadow:none}
 #tracks .cta2:hover{background:#292929}
@@ -847,10 +846,9 @@ body.reg-in .top .btn{visibility:hidden}
 .sx2-b>p+p{margin-top:12px}
 .stop-note{margin-top:6px;color:#e5b7c9;font-weight:600}
 @media(max-width:734px){
- .hero-break{display:block}
  body:not(.past) .bar,body.reg-in .bar{visibility:hidden}
  #tracks{margin-top:32px;gap:20px}
- #tracks .out{margin-bottom:12px}
+ .track-summary{margin-bottom:12px}
  #tracks .or2{width:48px;height:48px;margin:0}
 }
 </style>
@@ -866,21 +864,22 @@ body.reg-in .top .btn{visibility:hidden}
 <main>
 <section class="hero" id="hero">
   <h1><span>เส้นทาง TCAS 1</span><span class="o">ใน 3 วัน</span></h1>
-  <p class="hero-promise">มีผลงานแล้ว ทำพอร์ตให้โดดเด่น<br class="hero-break"> ยังไม่มี เริ่มออกแบบโปรเจกต์แรก</p>
   <p class="meta">4–6 ธ.ค. 2569 <span>ออนไลน์ผ่าน Discord</span></p>
   <a class="btn hero-btn" href="https://www.hamsterhub.co/portcamp">สมัครค่าย <span>190 บาท</span></a>
   <p class="hero-offer">มา 3 คน เหลือคนละ 90 บาท</p>
   <div class="fls2" id="tracks">
-    <button class="fl2 pk" type="button" data-sheet="sh-pf" aria-haspopup="dialog" aria-label="ดูรายละเอียด Portfolio Track">
+    <button class="fl2 pk" type="button" data-sheet="sh-pf" aria-haspopup="dialog" aria-label="ดูรายละเอียด Portfolio Track" aria-describedby="portfolio-hook portfolio-summary">
       <span class="track-label">Portfolio Track</span>
-      <span class="out">ทำพอร์ตให้โดดเด่น</span>
+      <span class="out" id="portfolio-hook">มีผลงานแล้ว แต่ยังไม่รู้จะเล่ายังไง?</span>
+      <span class="track-summary" id="portfolio-summary">จัดพอร์ตจากงานที่มี แล้วซ้อมตอบคำถามสัมภาษณ์</span>
       <span class="pw"><img src="img/pc/cut-portfolio.webp" alt=""><span class="co2 c" style="left:30%;top:60%"><em>ซ้อมสัมภาษณ์</em></span><span class="co2 l" style="left:80%;top:30%"><em>สอนทำพอร์ต</em></span><img class="tcas" src="img/pc/tcas70-stk.png" alt="TCAS 70"></span><span class="hero-example">ภาพตัวอย่าง</span>
       <span class="cta2"><span>ดูรายละเอียด</span><i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i></span>
     </button>
     <span class="or2" aria-hidden="true">หรือ</span>
-    <button class="fl2 bl" type="button" data-sheet="sh-pj" aria-haspopup="dialog" aria-label="ดูรายละเอียด Project Track">
+    <button class="fl2 bl" type="button" data-sheet="sh-pj" aria-haspopup="dialog" aria-label="ดูรายละเอียด Project Track" aria-describedby="project-hook project-summary">
       <span class="track-label">Project Track</span>
-      <span class="out">ออกแบบโปรเจกต์แรก</span>
+      <span class="out" id="project-hook">ยังไม่มีผลงาน และไม่รู้จะเริ่มจากอะไร?</span>
+      <span class="track-summary" id="project-summary">หยิบสิ่งที่สนใจมาออกแบบเป็นไอเดียโปรเจกต์แรก แล้วฝึกนำเสนอ</span>
       <span class="pw"><img src="img/pc/cut-concept.webp" alt=""><span class="co2 c" style="left:52%;top:40%"><em>จากไอเดียสู่คอนเซ็ปต์</em></span></span><span class="hero-example">ภาพตัวอย่าง</span>
       <span class="cta2"><span>ดูรายละเอียด</span><i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i></span>
     </button>
