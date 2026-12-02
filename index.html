@@ -583,6 +583,63 @@ dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0
   .stop{position:relative;padding-bottom:28px}
   .stop::after{content:"";position:absolute;left:50%;bottom:-18px;width:8px;height:34px;transform:translateX(-50%);background:radial-gradient(circle,#2442ff 3px,transparent 3.5px) 0 0/8px 12px repeat-y}
 }
+/* v21 road: real photos on cards, flat-art decorations, thick winding road */
+.road{background:#ffe9e4;padding:80px 0 120px}
+.road::before{opacity:.18}
+.rd-head{position:relative;z-index:2}
+.rd{max-width:760px;margin-top:40px}
+.rd-line path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rd-line .rl1{stroke:#1b1b2f;stroke-width:46}
+.rd-line .rl2{stroke:#fff;stroke-width:4;stroke-dasharray:18 16}
+.stop,.stop:nth-of-type(even){display:block;position:relative;margin:0 0 110px;grid-template-columns:none}
+.stop .card{position:relative;z-index:2;width:min(440px,88%);margin:0 auto;background:#fff;border-radius:30px;padding:10px 10px 18px;box-shadow:0 18px 40px rgba(27,27,47,.18);transform:rotate(-2deg)}
+.stop:nth-of-type(even) .card{transform:rotate(2deg)}
+.stop .disc,.stop:nth-of-type(even) .disc{order:0;max-width:none;width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#1b1b2f}
+.stop .disc img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none}
+.s3 .disc img{object-fit:contain}
+.stop .disc .ex{position:absolute;left:12px;bottom:12px;top:auto;transform:none}
+.stop .tx,.stop:nth-of-type(even) .tx{display:block;text-align:center;padding:16px 8px 0}
+.stop .tx .dt,.stop:nth-of-type(even) .tx .dt{justify-content:center}
+.tx .dt b{font-size:88px;-webkit-text-stroke:0;color:#ff5a3c}
+.s2 .tx .dt b{font-size:64px;color:#2f6bff}
+.tx .dt span{font-size:24px}
+.tx h3{font-size:28px;margin-top:6px}
+.tx .more{display:inline-block}
+.tx .more[open]{display:block;text-align:left;background:#fff6f3}
+.dc{position:absolute;z-index:3;pointer-events:none;height:auto;filter:drop-shadow(0 8px 14px rgba(27,27,47,.18))}
+.stop .d1{width:120px;left:-10px;top:-46px;transform:rotate(-12deg)}
+.stop .d2{width:92px;right:-6px;top:38%;transform:rotate(10deg)}
+.s2 .d1{left:auto;right:-14px;top:-50px;width:130px}
+.s2 .d2{right:auto;left:-10px;top:52%}
+.s3 .d1{width:150px;right:-20px;left:auto;top:-60px;transform:rotate(8deg)}
+.s3 .d2{left:-14px;right:auto;top:46%;width:110px;transform:rotate(-30deg)}
+.s4 .d2{width:70px}
+.ch-boy{width:210px;left:max(0px,calc(50% - 520px));top:30px;z-index:1}
+.goal{position:relative;z-index:2;max-width:460px;margin:20px auto 0;background:#1b1b2f;border-radius:30px;padding:30px 24px 34px;overflow:visible}
+.ch-girl{width:150px;right:-30px;top:-120px}
+@media(max-width:734px){
+  .road{padding:64px 0 100px}
+  .rd{padding:0 8px;margin-top:24px}
+  .rd-line{display:block}
+  .rd-line .rl1{stroke-width:34}
+  .stop,.stop:nth-of-type(even){margin-bottom:96px;padding:0}
+  .stop::after{display:none}
+  .stop .card{width:86%}
+  .tx .dt b{font-size:72px}
+  .s2 .tx .dt b{font-size:52px}
+  .tx h3{font-size:22px}
+  .stop .d1{width:86px;top:-36px}
+  .stop .d2{width:64px}
+  .s3 .d1{width:104px;top:-44px}
+  .s3 .d2{width:80px}
+  .ch-boy{width:120px;left:-12px;top:26px}
+  .ch-girl{width:110px;right:-8px;top:-96px}
+}
+.rd{max-width:1040px}
+@media(min-width:735px){.stop.s1 .card,.stop.s3 .card{margin-left:12%}.stop.s2 .card,.stop.s4 .card{margin-left:auto;margin-right:12%}}
+.s1 .d1{left:auto;right:-4px;top:-40px}
+.s1 .d2{right:auto;left:-6px}
+@media(max-width:734px){.ch-boy{width:84px;left:-6px;top:4px}.rd-head{padding-top:28px}}
 </style>
 </head>
 <body>
@@ -638,30 +695,35 @@ dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0
 </section>
 
 <section class="road" id="incamp">
-  <div class="wrap c"><p class="rd-k">3 วันในค่าย</p><h2 class="h2">เส้นทางของน้อง</h2></div>
+  <img class="dc ch-boy" src="img/pc/d-boy.png" alt="" loading="lazy">
+  <div class="wrap c rd-head"><p class="rd-k">3 วันในค่าย</p><h2 class="h2">เส้นทางของน้อง</h2></div>
   <div class="rd" id="rd">
-    <svg class="rd-line" aria-hidden="true"><path/></svg>
+    <svg class="rd-line" aria-hidden="true"><path class="rl1"/><path class="rl2"/></svg>
     <article class="stop s1">
-      <div class="disc"><img src="img/pc/il-village.webp" alt="" loading="lazy"></div>
+      <img class="dc d1" src="img/pc/d-pad.png" alt="" loading="lazy"><img class="dc d2" src="img/pc/d-star.png" alt="" loading="lazy">
+      <div class="card"><div class="disc"><img src="img/pc/hv-2-opt.webp" alt="" loading="lazy"></div>
       <div class="tx"><p class="dt"><b>4</b><span>ธ.ค.</span></p><h3>เข้าหมู่บ้านออนไลน์</h3>
-        <details class="more"><summary><span>ดูรายละเอียด</span><i aria-hidden="true"></i></summary><div class="mb"><ul class="zg2"><li><span class="zi"><img src="img/pc/z-project.jpg" alt="" loading="lazy"></span><b>Project Zone</b><span>ดูเกมที่เพื่อนคิดในค่าย</span></li><li><span class="zi"><img src="img/pc/z-portfolio.jpg" alt="" loading="lazy"></span><b>Portfolio Zone</b><span>เปิดดูพอร์ตของเพื่อน</span></li><li><span class="zi"><img src="img/pc/z-university.jpg" alt="" loading="lazy"></span><b>University Zone</b><span>ข้อมูลคณะและมหาลัย</span></li><li><span class="zi"><img src="img/pc/z-showcase.jpg" alt="" loading="lazy"></span><b>Showcase Zone</b><span>ดูผลงานเด่นของ Hamster Hub</span></li></ul><p class="zq">ระหว่างค่ายมีภารกิจให้ทำ รับไอเทมในหมู่บ้าน</p></div></details></div>
+        <details class="more"><summary><span>ดูรายละเอียด</span><i aria-hidden="true"></i></summary><div class="mb"><ul class="zg2"><li><span class="zi"><img src="img/pc/z-project.jpg" alt="" loading="lazy"></span><b>Project Zone</b><span>ดูเกมที่เพื่อนคิดในค่าย</span></li><li><span class="zi"><img src="img/pc/z-portfolio.jpg" alt="" loading="lazy"></span><b>Portfolio Zone</b><span>เปิดดูพอร์ตของเพื่อน</span></li><li><span class="zi"><img src="img/pc/z-university.jpg" alt="" loading="lazy"></span><b>University Zone</b><span>ข้อมูลคณะและมหาลัย</span></li><li><span class="zi"><img src="img/pc/z-showcase.jpg" alt="" loading="lazy"></span><b>Showcase Zone</b><span>ดูผลงานเด่นของ Hamster Hub</span></li></ul><p class="zq">ระหว่างค่ายมีภารกิจให้ทำ รับไอเทมในหมู่บ้าน</p></div></details></div></div>
     </article>
     <article class="stop s2">
-      <div class="disc"><img src="img/pc/il-seniors.webp" alt="" loading="lazy"></div>
+      <img class="dc d1" src="img/pc/d-cap.png" alt="" loading="lazy"><img class="dc d2" src="img/pc/d-heart.png" alt="" loading="lazy">
+      <div class="card"><div class="disc"><img src="img/pc/seniors-fan.jpg" alt="" loading="lazy"></div>
       <div class="tx"><p class="dt"><b>ทุกคืน</b><span>19:00</span></p><h3>คุยกับรุ่นพี่มหาลัย</h3>
-        <details class="more"><summary><span>ดูรายละเอียด</span><i aria-hidden="true"></i></summary><div class="mb"><ul class="pt c3"><li><span class="pi"><img src="img/pc/university-lecture-hall.webp" alt="" loading="lazy"></span><small>4 ธ.ค. 19:30</small><b>รู้จักคณะ</b></li><li><span class="pi"><img src="img/pc/senior-port.jpg" alt="" loading="lazy"></span><small>5 ธ.ค. 19:00</small><b>ดูพอร์ตจริง</b></li><li><span class="pi"><img src="img/hl-seniors2.jpg" alt="" loading="lazy"></span><small>6 ธ.ค. 19:00</small><b>ถามรุ่นพี่</b></li></ul></div></details></div>
+        <details class="more"><summary><span>ดูรายละเอียด</span><i aria-hidden="true"></i></summary><div class="mb"><ul class="pt c3"><li><span class="pi"><img src="img/pc/university-lecture-hall.webp" alt="" loading="lazy"></span><small>4 ธ.ค. 19:30</small><b>รู้จักคณะ</b></li><li><span class="pi"><img src="img/pc/senior-port.jpg" alt="" loading="lazy"></span><small>5 ธ.ค. 19:00</small><b>ดูพอร์ตจริง</b></li><li><span class="pi"><img src="img/hl-seniors2.jpg" alt="" loading="lazy"></span><small>6 ธ.ค. 19:00</small><b>ถามรุ่นพี่</b></li></ul></div></details></div></div>
     </article>
     <article class="stop s3">
-      <div class="disc"><img src="img/pc/il-work.webp" alt="" loading="lazy"></div>
+      <img class="dc d1" src="img/pc/d-book.png" alt="" loading="lazy"><img class="dc d2" src="img/pc/d-pencil.png" alt="" loading="lazy">
+      <div class="card"><div class="disc"><img src="img/pc/tracks-both.jpg" alt="" loading="lazy"><span class="ex">ภาพตัวอย่าง</span></div>
       <div class="tx"><p class="dt"><b>5</b><span>ธ.ค.</span></p><h3>ลงมือทำพอร์ตหรือคอนเซ็ปเกม</h3>
-        <details class="more"><summary><span>ดูรายละเอียด</span><i aria-hidden="true"></i></summary><div class="mb"><p class="cl">Portfolio Track ได้พอร์ต 1 เล่ม</p><ul class="pt"><li><span class="pi"><img src="img/pf-sop.webp" alt="" loading="lazy" style="object-position:50% 8%"></span><b>เขียน SOP</b></li><li><span class="pi"><img src="img/pf-content.webp" alt="" loading="lazy" style="object-position:20% 10%"></span><b>จัดหน้าพอร์ต</b></li><li><span class="pi"><img src="img/pf-interview.webp" alt="" loading="lazy"></span><b>ซ้อมสัมภาษณ์</b></li></ul><p class="cl">Project Track ได้คอนเซ็ปเกม</p><ul class="pt"><li><span class="pi"><img src="img/pc/ideas-board.webp" alt="" loading="lazy"></span><b>คิดไอเดียเกม</b></li><li><span class="pi"><img src="img/cc-level.webp" alt="" loading="lazy"></span><b>ออกแบบด่าน</b></li><li><span class="pi"><img src="img/cc-loop.webp" alt="" loading="lazy"></span><b>วางระบบเกม</b></li></ul><p class="exn">ภาพในกรอบเล็กเป็นภาพตัวอย่าง</p></div></details></div>
+        <details class="more"><summary><span>ดูรายละเอียด</span><i aria-hidden="true"></i></summary><div class="mb"><p class="cl">Portfolio Track ได้พอร์ต 1 เล่ม</p><ul class="pt"><li><span class="pi"><img src="img/pf-sop.webp" alt="" loading="lazy" style="object-position:50% 8%"></span><b>เขียน SOP</b></li><li><span class="pi"><img src="img/pf-content.webp" alt="" loading="lazy" style="object-position:20% 10%"></span><b>จัดหน้าพอร์ต</b></li><li><span class="pi"><img src="img/pf-interview.webp" alt="" loading="lazy"></span><b>ซ้อมสัมภาษณ์</b></li></ul><p class="cl">Project Track ได้คอนเซ็ปเกม</p><ul class="pt"><li><span class="pi"><img src="img/pc/ideas-board.webp" alt="" loading="lazy"></span><b>คิดไอเดียเกม</b></li><li><span class="pi"><img src="img/cc-level.webp" alt="" loading="lazy"></span><b>ออกแบบด่าน</b></li><li><span class="pi"><img src="img/cc-loop.webp" alt="" loading="lazy"></span><b>วางระบบเกม</b></li></ul><p class="exn">ภาพในกรอบเล็กเป็นภาพตัวอย่าง</p></div></details></div></div>
     </article>
     <article class="stop s4">
-      <div class="disc"><img src="img/pc/il-booth.webp" alt="" loading="lazy"></div>
+      <img class="dc d1" src="img/pc/d-heart.png" alt="" loading="lazy"><img class="dc d2" src="img/pc/d-star.png" alt="" loading="lazy">
+      <div class="card"><div class="disc"><img src="img/pc/booth.webp" alt="" loading="lazy"><span class="ex">ภาพตัวอย่าง</span></div>
       <div class="tx"><p class="dt"><b>6</b><span>ธ.ค.</span></p><h3>เปิดบูธโชว์ผลงาน</h3>
-        <details class="more"><summary><span>ดูรายละเอียด</span><i aria-hidden="true"></i></summary><div class="mb"><ul class="pt c2x"><li><span class="pi"><img src="img/g-learn.jpg" alt="" loading="lazy"></span><small>15:00</small><b>ส่งงาน</b></li><li><span class="pi"><img src="img/pc/pitch-stage.webp" alt="" loading="lazy"></span><small>16:00</small><b>โชว์งานที่บูธ</b></li></ul></div></details></div>
+        <details class="more"><summary><span>ดูรายละเอียด</span><i aria-hidden="true"></i></summary><div class="mb"><ul class="pt c2x"><li><span class="pi"><img src="img/g-learn.jpg" alt="" loading="lazy"></span><small>15:00</small><b>ส่งงาน</b></li><li><span class="pi"><img src="img/pc/pitch-stage.webp" alt="" loading="lazy"></span><small>16:00</small><b>โชว์งานที่บูธ</b></li></ul></div></details></div></div>
     </article>
-    <div class="goal"><span>เส้นชัย</span><b>พอร์ต 1 เล่ม<br>หรือ คอนเซ็ปเกม 1 ชิ้น</b></div>
+    <div class="goal"><img class="dc ch-girl" src="img/pc/d-girl.png" alt="" loading="lazy"><span>เส้นชัย</span><b>พอร์ต 1 เล่ม<br>หรือ คอนเซ็ปเกม 1 ชิ้น</b></div>
   </div>
 </section>
 
@@ -781,13 +843,13 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
 {const B=$$('.sw button');const go=i=>{B.forEach((b,k)=>{const on=k===i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});};
  B.forEach((b,i)=>{b.addEventListener('click',()=>go(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=1-i;go(n);B[n].focus();}});});
  let x0=null;const w=$('.bns');w.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});w.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?1:0);x0=null;});}
-/* road: draw the winding line through the discs */
-{const rd=$('#rd');if(rd){const path=$('.rd-line path',rd),svg=$('.rd-line',rd);
- const draw=()=>{const R=rd.getBoundingClientRect();const pts=$$('.disc',rd).map(d=>{const b=d.getBoundingClientRect();return[b.left-R.left+b.width/2,b.top-R.top+b.height/2,b.width/2];});
-  const g=$('.goal',rd).getBoundingClientRect();pts.push([g.left-R.left+g.width/2,g.top-R.top,0]);
-  let d=`M${pts[0][0]} ${pts[0][1]-pts[0][2]} L${pts[0][0]} ${pts[0][1]}`;
-  for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];const my=(b+e)/2;d+=` C${a} ${my},${c} ${my},${c} ${e}`;}
-  svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);path.setAttribute('d',d);};
+/* road: thick road that swings side to side between the cards */
+{const rd=$('#rd');if(rd){const P=$$('.rd-line path',rd),svg=$('.rd-line',rd);
+ const draw=()=>{const R=rd.getBoundingClientRect(),W=R.width;const pts=$$('.card',rd).map(d=>{const b=d.getBoundingClientRect();return[b.left-R.left+b.width/2,b.top-R.top+b.height/2];});
+  const g=$('.goal',rd).getBoundingClientRect();pts.push([W/2,g.top-R.top+20]);
+  let d=`M${pts[0][0]} 0 L${pts[0][0]} ${pts[0][1]}`;
+  for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];const side=i%2?W*.04:W*.96;d+=` C${side} ${b},${side} ${e},${c} ${e}`;}
+  svg.setAttribute('viewBox',`0 0 ${W} ${R.height}`);P.forEach(p=>p.setAttribute('d',d));};
  draw();addEventListener('resize',draw);$$('img',rd).forEach(i=>i.addEventListener('load',draw));$$('details',rd).forEach(x=>x.addEventListener('toggle',draw));}}
 </script>
 </body>
