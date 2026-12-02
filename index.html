@@ -733,6 +733,15 @@ dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0
 @media(max-width:734px){.sh-st{top:-96px!important;width:78px!important}#works .head{padding-top:56px}}
 .sh-st{top:-130px!important;width:84px!important;z-index:0!important}
 @media(max-width:734px){.sh-st{top:-104px!important;width:70px!important}}
+/* v24 posters keep the original pictures */
+.pst{aspect-ratio:auto!important;display:flex;flex-direction:column}
+.pst .pi2{position:relative;display:block;margin:10px 12px 0;border-radius:4px;overflow:hidden;aspect-ratio:1/1;background:rgba(0,0,0,.15)}
+.pst .pi2 img{position:static!important;transform:none!important;width:100%!important;height:100%!important;object-fit:cover;filter:none!important}
+.pst.pk .pi2 img{object-position:40% 70%}
+.pst .pi2 .ex{position:absolute;right:6px;bottom:6px;font-size:10px;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:999px}
+.pst .pb,.pst.bl .pb{position:static!important;background:none!important;padding:12px 14px 14px!important;text-align:left!important}
+.pst .pf{position:static!important;margin-top:auto}
+@media(max-width:734px){.pst .pi2{margin:8px 8px 0}.pst .pb,.pst.bl .pb{padding:10px 10px 12px!important}}
 </style>
 </head>
 <body>
@@ -750,13 +759,13 @@ dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0
   <div class="psts" id="tracks">
     <button class="pst pk" type="button" data-sheet="sh-pf" aria-haspopup="dialog" aria-label="มีผลงานแล้ว ได้พอร์ต 1 เล่ม ดูรายละเอียด">
       <span class="pm"><i>PORTFOLIO</i><i>TRACK</i><i>ม.6</i></span>
-      <img src="img/pc/a-girl2.png" alt="">
+      <span class="pi2"><img src="img/pc/board-portfolio.jpg" alt=""><span class="ex">ภาพตัวอย่าง</span></span>
       <span class="pb"><small>มีผลงานแล้ว</small><b>ได้พอร์ต 1 เล่ม</b></span>
       <span class="pf"><em>ดูรายละเอียด</em><i class="pl"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></span>
     </button>
     <button class="pst bl" type="button" data-sheet="sh-pj" aria-haspopup="dialog" aria-label="ยังไม่มีผลงาน ได้คอนเซ็ปเกม ดูรายละเอียด">
       <span class="pm"><i>PROJECT</i><i>TRACK</i><i>ม.4–5</i></span>
-      <img src="img/pc/a-boy2.png" alt="">
+      <span class="pi2"><img src="img/pc/board-concept.jpg" alt=""><span class="ex">ภาพตัวอย่าง</span></span>
       <span class="pb"><small>ยังไม่มีผลงาน</small><b>ได้คอนเซ็ปเกม</b></span>
       <span class="pf"><em>ดูรายละเอียด</em><i class="pl"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></span>
     </button>
