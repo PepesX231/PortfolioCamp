@@ -242,20 +242,26 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
 .seg button[aria-selected="true"]{background:#fff;color:#000}
 #works .row{margin-top:0}
 .games figure{flex:0 0 420px}
-/* v9 story */
-.story{display:grid;gap:72px}
-.st{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+/* v10 story: card per topic, details as tiles */
+.story{display:grid;gap:24px}
+.st{display:grid;grid-template-columns:1.1fr 1fr;gap:8px;align-items:stretch;padding:10px;border-radius:36px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.st:nth-child(even){grid-template-columns:1fr 1.1fr}
 .st:nth-child(even) .sm{order:2}
-.sm{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:#e8e8ed}
+.sm{position:relative;border-radius:28px;overflow:hidden;min-height:340px;background:#e8e8ed}
 .sm.dk{background:#000}
-.sm img{width:100%;height:100%;object-fit:cover}
+.sm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sm .tag{position:absolute;left:14px;bottom:14px}
-.sx h3{font-size:32px;line-height:1.2;font-weight:700;color:var(--ink)}
-.sx>p{margin-top:10px;font-size:19px;color:var(--mute-l)}
-.sx dl{margin:20px 0 0}
-.sx dl div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line-l)}
-.sx dt{font-weight:600;color:var(--ink)}
-.sx dd{margin:0;color:var(--mute-l)}
+.sx{padding:28px 26px 26px;display:flex;flex-direction:column}
+.when{align-self:flex-start;padding:5px 12px;border-radius:999px;background:#fff1e5;color:#b45309;font-size:14px;font-weight:700}
+.sx h3{margin-top:14px;font-size:32px;line-height:1.2;font-weight:700;color:var(--ink)}
+.sx>p{margin-top:8px;font-size:18px;line-height:1.5;color:var(--mute-l)}
+.tiles{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px}
+.tiles.c2{grid-template-columns:1fr 1fr}
+.tiles.c3{grid-template-columns:repeat(3,1fr)}
+.tiles li{padding:14px 14px 15px;border-radius:18px;background:var(--paper)}
+.tiles .k{display:block;font-size:13px;font-weight:600;color:#b45309}
+.tiles b{display:block;margin-top:2px;font-size:19px;line-height:1.3;color:var(--ink)}
+.tiles small{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--mute-l)}
 @media(max-width:734px){
   .hero{padding:80px 0 40px}
   .hero h1{font-size:46px}
@@ -267,12 +273,17 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
   .hero-btn{margin-top:24px}
   .seg button{padding:0 18px;font-size:16px}
   .games figure{flex-basis:84%}
-  .story{gap:56px}
-  .st{grid-template-columns:1fr;gap:20px}
+  .story{gap:16px}
+  .st,.st:nth-child(even){grid-template-columns:1fr;padding:8px;border-radius:30px}
   .st:nth-child(even) .sm{order:0}
-  .sx h3{font-size:26px}
-  .sx>p{font-size:17px}
-  .sx dl div{grid-template-columns:118px 1fr;gap:10px;font-size:15px}
+  .sm{min-height:0;aspect-ratio:4/3;border-radius:24px}
+  .sx{padding:20px 12px 14px}
+  .sx h3{font-size:26px;margin-top:12px}
+  .sx>p{font-size:16px}
+  .tiles{margin-top:18px}
+  .tiles li{padding:12px 12px 13px;border-radius:16px}
+  .tiles b{font-size:16px}
+  .tiles small{font-size:13px}
 }
 </style>
 </head>
@@ -330,23 +341,19 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
   <div class="wrap story">
     <article class="st">
       <div class="sm"><img src="img/pc/hv-2-opt.webp" alt="ภาพในเกม HamsVillage" loading="lazy"></div>
-      <div class="sx"><h3>เรียนในหมู่บ้านออนไลน์</h3><p>HamsVillage คือแผนที่ออนไลน์ของค่าย เดินไปหาเพื่อนและเข้าห้องเรียนได้</p>
-        <dl><div><dt>Project Zone</dt><dd>เดินดูเกมที่เพื่อนคิดในค่าย</dd></div><div><dt>Portfolio Zone</dt><dd>เปิดดูพอร์ตของเพื่อน</dd></div><div><dt>University Zone</dt><dd>ดูข้อมูลคณะและมหาวิทยาลัย</dd></div><div><dt>ภารกิจ</dt><dd>ทำภารกิจระหว่างค่าย รับไอเทม</dd></div></dl></div>
+      <div class="sx"><span class="when">ตลอด 3 วัน</span><h3>เรียนในหมู่บ้านออนไลน์</h3><p>HamsVillage คือแผนที่ออนไลน์ของค่าย เดินไปหาเพื่อนและเข้าห้องเรียนได้</p><ul class="tiles c2"><li><span class="k">โซน</span><b>Project Zone</b><small>ดูเกมที่เพื่อนคิด</small></li><li><span class="k">โซน</span><b>Portfolio Zone</b><small>เปิดดูพอร์ตเพื่อน</small></li><li><span class="k">โซน</span><b>University Zone</b><small>ข้อมูลคณะและมหาลัย</small></li><li><span class="k">ระหว่างค่าย</span><b>ภารกิจ</b><small>ทำภารกิจ รับไอเทม</small></li></ul></div>
     </article>
     <article class="st">
       <div class="sm dk"><img src="img/pc/seniors-fan.jpg" alt="โปสเตอร์รุ่นพี่ DEK69" loading="lazy"></div>
-      <div class="sx"><h3>คุยกับรุ่นพี่มหาลัยทุกคืน</h3><p>รุ่นพี่ที่ติดมหาลัยแล้วมาเล่าและตอบคำถาม</p>
-        <dl><div><dt>4 ธ.ค. 19:30</dt><dd>รู้จักคณะ ว่าแต่ละคณะเรียนอะไร</dd></div><div><dt>5 ธ.ค. 19:00</dt><dd>เปิดพอร์ตจริงของรุ่นพี่ให้ดู</dd></div><div><dt>6 ธ.ค. 19:00</dt><dd>ถามตอบ วางเส้นทางของตัวเอง</dd></div></dl></div>
+      <div class="sx"><span class="when">ทุกคืน</span><h3>คุยกับรุ่นพี่มหาลัย</h3><p>รุ่นพี่ที่ติดมหาลัยแล้วมาเล่าและตอบคำถาม</p><ul class="tiles c3"><li><span class="k">4 ธ.ค.</span><b>19:30</b><small>รู้จักคณะ</small></li><li><span class="k">5 ธ.ค.</span><b>19:00</b><small>เปิดพอร์ตจริง</small></li><li><span class="k">6 ธ.ค.</span><b>19:00</b><small>ถามตอบ</small></li></ul></div>
     </article>
     <article class="st">
-      <div class="sm"><img src="img/pc/track-portfolio.jpg" alt="ปกพอร์ตรุ่นพี่และฉากซ้อมสัมภาษณ์" loading="lazy" style="object-fit:contain;background:#fff"></div>
-      <div class="sx"><h3>ลงมือทำงานของตัวเอง</h3><p>วันที่ 5 แยกเรียนตาม Track ที่เลือก</p>
-        <dl><div><dt>Portfolio Track</dt><dd>เล่าเรื่องผลงาน เขียน SOP จัดหน้าพอร์ต ซ้อมสัมภาษณ์</dd></div><div><dt>Project Track</dt><dd>คิดไอเดียเกม ออกแบบด่านและตัวละคร วางระบบเกม</dd></div></dl></div>
+      <div class="sm dk"><img src="img/pc/tracks-both.jpg" alt="ภาพตัวอย่างงานของทั้งสอง Track" loading="lazy" style="object-fit:contain"><span class="tag">ภาพตัวอย่าง</span></div>
+      <div class="sx"><span class="when">5 ธ.ค.</span><h3>ลงมือทำงานของตัวเอง</h3><p>แยกเรียนตาม Track ที่เลือก</p><ul class="tiles c2"><li><span class="k">Portfolio Track</span><b>พอร์ต 1 เล่ม</b><small>เล่าเรื่องผลงาน เขียน SOP จัดหน้าพอร์ต ซ้อมสัมภาษณ์</small></li><li><span class="k">Project Track</span><b>คอนเซ็ปเกม</b><small>คิดไอเดีย ออกแบบด่านและตัวละคร วางระบบเกม</small></li></ul></div>
     </article>
     <article class="st">
       <div class="sm"><img src="img/pc/booth.webp" alt="" loading="lazy"><span class="tag">ภาพตัวอย่าง</span></div>
-      <div class="sx"><h3>เปิดบูธโชว์ผลงานวันสุดท้าย</h3><p>นำงานที่ทำในค่ายมาโชว์ให้เพื่อนและพี่ ๆ ดู</p>
-        <dl><div><dt>6 ธ.ค. 15:00</dt><dd>ส่งงาน</dd></div><div><dt>6 ธ.ค. 16:00</dt><dd>เปิดบูธ 1 ชั่วโมงครึ่ง</dd></div></dl></div>
+      <div class="sx"><span class="when">6 ธ.ค.</span><h3>เปิดบูธโชว์ผลงาน</h3><p>นำงานที่ทำในค่ายมาโชว์ให้เพื่อนและพี่ ๆ ดู</p><ul class="tiles c2"><li><span class="k">15:00</span><b>ส่งงาน</b></li><li><span class="k">16:00–17:30</span><b>เปิดบูธ</b></li></ul></div>
     </article>
   </div>
 </section>
