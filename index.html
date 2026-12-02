@@ -622,10 +622,17 @@ html.top .tabbar .ind{opacity:0}
   .cc .eng{min-height:3.1em}
 }
 /* ---- v5: picture-only track section, images in place of placeholders ---- */
-.pics{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1080px;margin:0 auto;padding:0 24px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1080px;margin:0 auto;padding:0 24px}
 .pic{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:0;overflow:visible}
 .pic img{display:block;width:100%;height:auto}
-.pic .src{position:absolute;right:10px;bottom:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px}
+.pic .pic-tag{position:absolute;left:12px;top:12px;width:auto;height:auto;inset:auto;font-size:12px;color:#fff;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px}
+.pic{color:#1d1d1f;text-align:left}
+.pic:focus-visible{outline:3px solid #0071e3;outline-offset:6px;border-radius:12px}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px;padding:0 4px}
+.cap .k{display:block;font-size:13px;color:#86868b}
+.cap .t{display:block;margin-top:2px;font-size:20px;font-weight:600;line-height:1.3}
+.cap .cta-go{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;background:#1d1d1f;color:#fff;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:500;white-space:nowrap}
+@media(max-width:734px){.cap{flex-direction:column;align-items:flex-start}.cap .cta-go{align-self:stretch;justify-content:center;min-height:48px}}
 .zt-m img,.mc-ph img,.ph img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:734px){.pics{grid-template-columns:1fr;gap:28px;padding:0 20px}}
 /* ---- v6: poster wall, camp photo ---- */
@@ -634,6 +641,7 @@ html.top .tabbar .ind{opacity:0}
 .campph{margin:32px auto 0;max-width:1080px;padding:0 24px}
 .campph img{width:100%;height:auto;display:block;border-radius:22px;object-fit:cover}
 @media(max-width:734px){.wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 20px}}
+.pic .pic-tag{position:absolute;left:12px;top:12px;font-size:12px;color:#fff;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -670,8 +678,8 @@ html.top .tabbar .ind{opacity:0}
 <section class="sec" id="tracks" aria-label="เลือกทาง">
   <div class="vw">
     <div class="pics">
-      <button class="pic" type="button" data-sheet="sh-tpf" aria-haspopup="dialog" aria-expanded="false" aria-label="Portfolio Track ดูรายละเอียด"><img src="img/camp-portfolio-board2.webp" alt="" loading="lazy"><span class="src mk">ภาพตัวอย่าง</span></button>
-      <button class="pic" type="button" data-sheet="sh-tpj" aria-haspopup="dialog" aria-expanded="false" aria-label="Project Track ดูรายละเอียด"><img src="img/concept-board3.webp" alt="" loading="lazy"><span class="src mk">ภาพตัวอย่าง</span></button>
+      <button class="pic" type="button" data-sheet="sh-tpf" aria-haspopup="dialog" aria-expanded="false" aria-label="Portfolio Track ดูรายละเอียด"><img src="img/camp-portfolio-board2.webp" alt="" loading="lazy"><span class="pic-tag">ภาพตัวอย่าง</span><span class="cap"><span class="ct"><span class="k">Portfolio Track</span><span class="t">มีผลงานแล้ว ได้พอร์ต 1 เล่ม</span></span><span class="cta-go">ดูรายละเอียด <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></span></button>
+      <button class="pic" type="button" data-sheet="sh-tpj" aria-haspopup="dialog" aria-expanded="false" aria-label="Project Track ดูรายละเอียด"><img src="img/concept-board3.webp" alt="" loading="lazy"><span class="pic-tag">ภาพตัวอย่าง</span><span class="cap"><span class="ct"><span class="k">Project Track</span><span class="t">ยังไม่มีผลงาน ได้คอนเซ็ปเกม 1 ชิ้น</span></span><span class="cta-go">ดูรายละเอียด <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></span></button>
     </div>
   </div>
 </section>
