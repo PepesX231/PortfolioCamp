@@ -641,7 +641,9 @@ dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0
 .s1 .d2{right:auto;left:-6px}
 @media(max-width:734px){.ch-boy{width:84px;left:-6px;top:4px}.rd-head{padding-top:28px}}
 /* v22: picture only, sticker art, glowing dashed path, sheet details */
-.road{background:#ffe9e4}
+.road{background:#000;color:var(--paper)}
+.road::before{content:none}
+.road .tx h3,.road .tx .dt span{color:var(--paper)}
 .rd-line .rl2{fill:none;stroke:#ff4d6d;stroke-width:5;stroke-dasharray:2 16;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,77,109,.9)) drop-shadow(0 0 14px rgba(255,77,109,.6))}
 .rd-line .rl1{display:none}
 .stop,.stop:nth-of-type(even){display:block;position:relative;margin:0 0 120px;padding:0}
@@ -843,7 +845,7 @@ body.reg-in .top .btn{visibility:hidden}
 #register .group-offer{color:#fff;margin:18px auto 4px;font-size:clamp(21px,3.5vw,31px);font-weight:700}
 #register .group-offer strong{color:#ffac72}
 .sx2-b>p+p{margin-top:12px}
-.stop-note{margin-top:6px;color:#673747;font-weight:600}
+.stop-note{margin-top:6px;color:#e5b7c9;font-weight:600}
 @media(max-width:734px){
  .hero-break{display:block}
  body:not(.past) .bar,body.reg-in .bar{visibility:hidden}
