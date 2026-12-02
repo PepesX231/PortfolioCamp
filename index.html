@@ -425,6 +425,30 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
 .bn.pf .bn-art{aspect-ratio:16/8.5}
 .bn.pf .bn-art>img{object-position:50% 100%}
 @media(max-width:734px){.bn.pf .bn-art{aspect-ratio:16/8.5}}
+/* v16 chunky game-camp style (refs: react.gg cards, client's own offset-shadow apply button) */
+.hero h1{font-weight:800;letter-spacing:-.01em}
+.sw{border-radius:14px;padding:5px;background:#141414;border:2px solid #2c2c2e}
+.sw button{border-radius:10px}
+.sw button[aria-selected="true"]{background:var(--orange);box-shadow:0 3px 0 #a24a07}
+.sw-or{border:2px solid #000}
+.bn{border:3px solid #000;box-shadow:6px 6px 0 var(--orange);border-radius:22px}
+.bn.pj{box-shadow:6px 6px 0 #7c5cff}
+.bn-art{border:2px solid rgba(0,0,0,.85)}
+.bn-ttl .nm{border:2px solid #000;box-shadow:2px 2px 0 #000}
+.co{border:2px solid #000;box-shadow:2px 2px 0 #000}
+.bn-q{border:2px solid #000;box-shadow:0 4px 0 #000}
+.bn-q:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.hero-btn{background:var(--orange);color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #fff;font-weight:800;border-radius:14px;min-height:60px}
+.hero-btn:hover{background:#ff8a33}
+.hero-btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #fff}
+.st{border:2px solid #e2e2e6;box-shadow:5px 5px 0 #e2e2e6}
+.when{border:2px solid #f6c9a4}
+.more summary{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.more summary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.price .btn,.bar .btn{background:var(--orange);border:3px solid #000;border-radius:14px;font-weight:800}
+.price .btn{box-shadow:5px 5px 0 #fff}
+.bar .btn{box-shadow:3px 3px 0 #000}
+@media(max-width:734px){.bn{box-shadow:5px 5px 0 var(--orange)}.bn.pj{box-shadow:5px 5px 0 #7c5cff}.bns{padding:0 20px 0 14px}}
 </style>
 </head>
 <body>
