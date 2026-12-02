@@ -834,7 +834,6 @@ body.past .top .btn{visibility:visible}
 body.reg-in .top .btn{visibility:hidden}
 .hero .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;padding:0 12px}
 .hero .hero-btn{display:inline-flex;align-items:center;gap:10px;margin-top:20px;min-height:52px}
-.hero-offer{margin:11px 0 0;color:#ffd8bd;font-size:15px;font-weight:700}
 #tracks{align-items:start;margin-top:42px}
 #tracks .track-label{color:#eee;font-size:14px;font-weight:700}
 #tracks .out{margin:5px 0 8px;font-size:clamp(23px,2.3vw,30px);text-wrap:balance}
@@ -848,8 +847,6 @@ body.reg-in .top .btn{visibility:hidden}
 #schedule{background:#fff3ef}
 #schedule .days button,#faq .fq button{min-height:44px}
 #register .h2{margin-bottom:18px}
-#register .group-offer{color:#fff;margin:18px auto 4px;font-size:clamp(21px,3.5vw,31px);font-weight:700}
-#register .group-offer strong{color:#ffac72}
 .sx2-b>p+p{margin-top:12px}
 .stop-note{margin-top:6px;color:#e5b7c9;font-weight:600}
 @media(max-width:734px){
@@ -858,99 +855,83 @@ body.reg-in .top .btn{visibility:hidden}
  .track-summary{margin-bottom:12px}
  #tracks .or2{width:48px;height:48px;margin:0}
 }
-/* Pinned portfolio pages and game sketches flank the camp headline. */
+/* Opening poster and track comparison */
 .hero.camp-intro{
-  --intro-art-width:clamp(200px,26vw,425px);
-  grid-template-rows:1fr auto;
-  padding:78px 18px 18px;
-  isolation:isolate;
+  display:grid;grid-template-rows:1fr auto;place-items:center;isolation:isolate;
+  min-height:100vh;min-height:100svh;padding:75px 20px 22px;
+  background:#090819;
 }
 .camp-intro::before{
-  inset:0;transform:none;width:auto;height:auto;z-index:-1;
-  background:radial-gradient(ellipse at 10% 48%,#34172c 0%,transparent 32%),
-    radial-gradient(ellipse at 90% 47%,#142544 0%,transparent 33%),
-    radial-gradient(ellipse at 50% 53%,#241307 0%,transparent 40%);
+  inset:0;width:auto;height:auto;transform:none;z-index:-2;
+  background:radial-gradient(ellipse at 10% 33%,#8c254e 0%,transparent 45%),
+    radial-gradient(ellipse at 90% 62%,#253e9a 0%,transparent 54%),
+    radial-gradient(ellipse at 50% 39%,#331944,transparent 47%);
+}
+.camp-intro::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,#fff2 1px,transparent 1.5px) 0 0/8px 8px,
+    linear-gradient(145deg,transparent 21%,#f29bc31f 21% 21.3%,transparent 21.3% 69%,#a3b6ff26 69% 69.3%,transparent 69.3%);
+  mask-image:linear-gradient(90deg,#000,transparent 43%,transparent 55%,#000);
 }
 .camp-intro-content{z-index:2}
-.camp-intro h1{font-size:clamp(43px,5.35vw,104px)}
-.intro-art{
-  position:absolute;z-index:1;top:51%;width:var(--intro-art-width);
-  aspect-ratio:1/1.16;transform:translateY(-50%);pointer-events:none;
+.camp-intro h1{font-size:clamp(43px,5.8vw,112px);color:#fff4ff;text-shadow:0 0 9px #f296ff91,0 0 26px #c747ec85,0 0 64px #a14bef71}
+.camp-intro h1 .o{color:#ffc083;text-shadow:0 0 10px #ffb678a8,0 0 35px #ff6d4da8}
+.camp-intro .meta{margin-top:clamp(18px,3vw,30px);color:#eddfef}
+.hero>.poster-print{position:absolute;margin:0;z-index:1;width:clamp(166px,23vw,430px)}
+.poster-port{left:clamp(10px,2vw,44px);top:23%;transform:rotate(-9deg);--tag:#ff8fbd}
+.poster-game{right:clamp(10px,3vw,50px);bottom:19%;transform:rotate(9deg);--tag:#a9bfff}
+.poster-print img{width:100%;height:auto;filter:drop-shadow(0 14px 18px #040316b0)}
+.poster-print figcaption{
+  position:relative;width:max-content;max-width:100%;margin:-4% auto 0;padding:6px 14px;
+  background:var(--tag);color:#160e20;font-size:clamp(12px,1.3vw,20px);font-weight:800;
+  transform:rotate(4deg);box-shadow:3px 4px 0 #0c0817;
 }
-.intro-art-portfolio{left:clamp(8px,3vw,60px);--art-ink:#f598ac;--paper:#eaa2b0;--tilt:-11deg}
-.intro-art-project{right:clamp(8px,3vw,60px);--art-ink:#88b1ef;--paper:#88a7da;--tilt:11deg}
-.art-paper,.art-print,.art-person,.art-swoop,.art-star,.art-spark{position:absolute}
-.art-paper{
-  inset:11% 13% 17% 7%;background:var(--paper);transform:rotate(var(--tilt));
-  clip-path:polygon(2% 1%,47% 3%,98% 0%,97% 31%,100% 70%,96% 95%,70% 97%,36% 94%,20% 100%,0% 94%,2% 61%,0 15%);
-  opacity:.74;
-}
-.intro-art-portfolio .art-paper{background:repeating-linear-gradient(0deg,transparent 0 14px,#a84b6938 14px 15px),#eeadb9}
-.intro-art-project .art-paper{background:repeating-linear-gradient(0deg,transparent 0 12px,#c9d8ff30 12px 13px),repeating-linear-gradient(90deg,transparent 0 12px,#c9d8ff30 12px 13px),#415f90}
-.art-print{margin:0;background:#f4e8dc;padding:2%;box-shadow:0 10px 22px #0009}
-.art-print img{width:100%;height:100%;object-fit:cover}
-.art-print::after{
-  content:"";position:absolute;left:39%;top:-4%;width:34%;height:13%;
-  background:#dec387dc;transform:rotate(-7deg);
-  clip-path:polygon(2% 0,99% 4%,95% 25%,100% 54%,95% 74%,98% 100%,0 95%,4% 79%,1% 51%,4% 31%);
-}
-.art-print-back{width:55%;height:67%;top:12%;left:9%;transform:rotate(-12deg)}
-.intro-art-portfolio .art-print-back img{object-position:50% 12%}
-.art-print-front{width:55%;height:58%;top:17%;right:6%;transform:rotate(9deg)}
-.intro-art-portfolio .art-print-front img{object-position:50% 8%}
-.intro-art-project .art-print-back{width:75%;height:39%;left:17%;top:47%;transform:rotate(6deg)}
-.intro-art-project .art-print-front{width:79%;height:61%;left:8%;top:10%;transform:rotate(10deg)}
-.intro-art-project .art-print::after{background:#aac4f0e3}
-.art-person{
-  z-index:2;bottom:4%;left:0;width:44%;height:auto;transform:rotate(-7deg);
-  filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 9px 13px #0008);
-}
-.intro-art-project .art-person{left:auto;right:1%;transform:rotate(8deg)}
-.art-swoop{width:52%;height:26%;bottom:7%;right:0;border:2px dashed var(--art-ink);border-top:0;border-left:0;border-radius:0 0 65% 50%;transform:rotate(-20deg);opacity:.85}
-.intro-art-project .art-swoop{right:auto;left:0;transform:scaleX(-1) rotate(-20deg)}
-.art-star,.art-spark{
-  z-index:3;top:1%;right:1%;width:13%;aspect-ratio:1;background:var(--art-ink);
-  clip-path:polygon(50% 0,61% 37%,99% 28%,73% 55%,98% 77%,62% 70%,50% 100%,39% 69%,2% 80%,28% 53%,1% 29%,37% 37%);
-  transform:rotate(-11deg);
-}
-.art-spark{width:8%;top:78%;right:1%;transform:rotate(12deg);background:#fff0c8}
-.intro-art-project .art-star{left:0;right:auto}
-.intro-art-project .art-spark{left:4%;right:auto;background:#b4e3ff}
+.poster-game figcaption{transform:rotate(-5deg)}
 .hero-scroll{
-  z-index:3;display:inline-flex;align-items:center;gap:9px;min-height:44px;
-  padding:0 10px;color:#f3d2b9;text-decoration:none;font-size:15px;font-weight:700;
+  z-index:3;display:inline-flex;align-items:center;gap:10px;min-height:44px;
+  padding:0 15px;border:1px solid #f6e1ff54;border-radius:999px;
+  color:#f6e1ff;text-decoration:none;font-size:15px;font-weight:700;
 }
-.hero-scroll::after{
-  content:"";width:10px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;
-  transform:translateY(-3px) rotate(45deg);
-}
-.hero-scroll:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.track-time{margin:8px 0 28px;padding:0 12px;color:#d6b6a2;font-size:16px}
-#choose-track .h2{padding:0 12px}
+.hero-scroll::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.hero-scroll:hover{background:#ffffff14}
+.camp-tracks{padding:clamp(60px,9vw,120px) var(--pad)}
+.camp-tracks .h2{margin:0 0 clamp(24px,5vw,54px)}
+.track-compare{width:min(100%,980px);margin:auto;table-layout:fixed;border-collapse:collapse;text-align:center}
+.track-compare :is(th,td){width:50%;padding:8px clamp(8px,2.6vw,36px);vertical-align:top}
+.track-compare thead th{padding-bottom:25px}
+.track-compare thead th:last-child,.track-compare tbody td:last-child{border-left:1px solid #ffffff24}
+.track-compare h3{font-size:clamp(17px,3vw,36px);line-height:1.2;text-wrap:balance}
+.track-compare #port-col h3{color:#ffaac8}
+.track-compare #game-col h3{color:#aac2ff}
+.track-compare .compare-example{margin:16px 0 0}
+.compare-example img{height:clamp(74px,18vw,255px);width:100%;object-fit:contain}
+.compare-example figcaption{margin-top:5px;color:#aaa;font-size:12px;font-weight:400}
+.track-compare .compare-heading th{padding-top:20px;border-top:1px solid #ffffff39;color:#fff;font-size:clamp(15px,2vw,21px)}
+.track-compare td{padding-bottom:22px;color:#ddd;font-size:clamp(14px,1.75vw,19px);text-wrap:pretty}
+.track-compare td span{display:block}
+.track-compare td span+span{margin-top:5px}
+.track-compare .compare-result td{color:#fff;font-weight:700}
 .stop-note{text-wrap:balance}
 @media(min-width:735px){
   #rd>.stop:nth-of-type(odd) :is(.pic2,.tx){margin-left:10%;margin-right:auto}
   #rd>.stop:nth-of-type(even) :is(.pic2,.tx){margin-left:auto;margin-right:10%}
 }
-@media(max-width:1180px) and (min-width:735px){
-  .hero.camp-intro{--intro-art-width:clamp(155px,24vw,280px)}
-  .intro-art-portfolio{left:1%}
-  .intro-art-project{right:1%}
-  .camp-intro h1{font-size:clamp(43px,5.75vw,69px)}
+@media(max-width:1050px) and (min-width:735px){
+  .hero>.poster-print{width:23vw}
+  .poster-port{left:12px}
+  .poster-game{right:12px}
+  .camp-intro h1{font-size:clamp(42px,5.4vw,66px)}
 }
 @media(max-width:734px){
-  .hero.camp-intro{--intro-art-width:clamp(112px,36vw,220px);padding-top:68px}
-  .intro-art{top:clamp(69px,16svh,140px);transform:none}
-  .intro-art-portfolio{left:11%}
-  .intro-art-project{right:11%}
-  .camp-intro-content{padding-top:clamp(130px,22svh,188px)}
-  .camp-intro h1{font-size:clamp(36px,8.8vw,50px)}
-  .track-time{margin-bottom:24px;font-size:14px}
-}
-@media(max-width:734px) and (max-height:660px){
-  .hero.camp-intro{--intro-art-width:clamp(94px,29vw,150px);padding-bottom:8px}
-  .intro-art{top:65px}
-  .camp-intro-content{padding-top:128px}
+  .hero.camp-intro{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(min-content,1fr) auto minmax(44px,.35fr);gap:15px 12px;padding:80px 16px 12px}
+  .camp-intro-content,.hero-scroll{grid-column:1/-1}
+  .hero-scroll{align-self:end}
+  .camp-intro h1{font-size:clamp(34px,9.5vw,56px)}
+  .hero>.poster-print{grid-row:2;position:relative;inset:auto;width:min(100%,220px);margin-bottom:6px}
+  .poster-port{grid-column:1}
+  .poster-game{grid-column:2}
+  .poster-print figcaption{padding:4px 6px}
+  .track-compare thead th{padding-bottom:16px}
 }
 </style>
 </head>
@@ -964,49 +945,61 @@ body.reg-in .top .btn{visibility:hidden}
 
 <main>
 <section class="hero camp-intro" id="hero">
-  <div class="intro-art intro-art-portfolio" aria-hidden="true">
-    <div class="art-paper art-paper-back"></div>
-    <figure class="art-print art-print-back"><img src="img/pf-content.webp" alt="" width="180" height="230"></figure>
-    <figure class="art-print art-print-front"><img src="img/pf-sop.webp" alt="" width="230" height="180"></figure>
-    <img class="art-person" src="img/pc/a-girl2.png" alt="" width="378" height="561">
-    <i class="art-swoop"></i><i class="art-star"></i><i class="art-spark"></i>
-  </div>
-  <div class="intro-art intro-art-project" aria-hidden="true">
-    <div class="art-paper art-paper-back"></div>
-    <figure class="art-print art-print-back"><img src="img/cc-character.webp" alt="" width="650" height="283"></figure>
-    <figure class="art-print art-print-front"><img src="img/cc-level.webp" alt="" width="625" height="500"></figure>
-    <img class="art-person" src="img/pc/a-boy2.png" alt="" width="392" height="602">
-    <i class="art-swoop"></i><i class="art-star"></i><i class="art-spark"></i>
-  </div>
   <div class="camp-intro-content">
     <h1><span>เส้นทาง TCAS 1</span><span class="o">ใน 3 วัน</span></h1>
     <p class="meta">4–6 ธ.ค. 2569 <span>ออนไลน์ผ่าน Discord</span></p>
     <a class="btn hero-btn" href="https://www.hamsterhub.co/portcamp">สมัครค่าย <span>190 บาท</span></a>
-    <p class="hero-offer">มา 3 คน เหลือคนละ 90 บาท</p>
   </div>
-  <a class="hero-scroll" href="#choose-track">เลื่อนดูสองสาย</a>
+  <figure class="poster-print poster-port">
+    <img src="img/pc/cut-portfolio.webp" alt="">
+    <figcaption>จัดพอร์ต + ซ้อมสัมภาษณ์</figcaption>
+  </figure>
+  <figure class="poster-print poster-game">
+    <img src="img/pc/cut-concept.webp" alt="">
+    <figcaption>ร่างคอนเซ็ปต์เกม</figcaption>
+  </figure>
+  <a class="hero-scroll" href="#choose-track">เทียบสองสาย</a>
 </section>
 
-<section class="hero camp-tracks" id="choose-track" aria-labelledby="choose-track-title">
-  <h2 class="h2" id="choose-track-title">สายไหนเหมาะกับเรา?</h2>
-  <p class="track-time">เลือกสายและแบ่งกลุ่มในค่าย 4 ธ.ค. เวลา 20:00–21:00</p>
-  <div class="fls2" id="tracks">
-    <button class="fl2 pk" type="button" data-sheet="sh-pf" aria-haspopup="dialog" aria-label="ดูรายละเอียด Portfolio Track" aria-describedby="portfolio-hook portfolio-summary">
-      <span class="track-label">Portfolio Track</span>
-      <span class="out" id="portfolio-hook">มีผลงานแล้ว เล่าให้เห็นตัวตน</span>
-      <span class="track-summary" id="portfolio-summary">จัดพอร์ต เขียน SOP และซ้อมสัมภาษณ์</span>
-      <span class="pw"><img src="img/pc/cut-portfolio.webp" alt=""><span class="co2 c" style="left:30%;top:60%"><em>ซ้อมสัมภาษณ์</em></span><span class="co2 l" style="left:80%;top:30%"><em>สอนทำพอร์ต</em></span><img class="tcas" src="img/pc/tcas70-stk.png" alt="TCAS 70"></span><span class="hero-example">ภาพตัวอย่าง</span>
-      <span class="cta2"><span>ดูรายละเอียด</span><i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i></span>
-    </button>
-    <span class="or2" aria-hidden="true">หรือ</span>
-    <button class="fl2 bl" type="button" data-sheet="sh-pj" aria-haspopup="dialog" aria-label="ดูรายละเอียด Project Track" aria-describedby="project-hook project-summary">
-      <span class="track-label">Project Track</span>
-      <span class="out" id="project-hook">ยังไม่มีผลงาน ปั้นไอเดียแรก</span>
-      <span class="track-summary" id="project-summary">ร่างคอนเซ็ปต์โปรเจกต์ แล้วฝึกนำเสนอ</span>
-      <span class="pw"><img src="img/pc/cut-concept.webp" alt=""><span class="co2 c" style="left:52%;top:40%"><em>จากไอเดียสู่คอนเซ็ปต์</em></span></span><span class="hero-example">ภาพตัวอย่าง</span>
-      <span class="cta2"><span>ดูรายละเอียด</span><i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i></span>
-    </button>
-  </div>
+<section class="camp-tracks" id="choose-track" aria-labelledby="choose-track-title">
+  <h2 class="h2 c" id="choose-track-title">สายไหนเหมาะกับเรา?</h2>
+  <table class="track-compare" id="tracks" aria-labelledby="choose-track-title">
+    <thead>
+      <tr>
+        <th scope="col" id="port-col">
+          <h3>Portfolio Track</h3>
+          <figure class="compare-example">
+            <img src="img/pc/cut-portfolio.webp" alt="">
+            <figcaption>ตัวอย่างพอร์ตและสัมภาษณ์</figcaption>
+          </figure>
+        </th>
+        <th scope="col" id="game-col">
+          <h3>Project Track</h3>
+          <figure class="compare-example">
+            <img src="img/pc/cut-concept.webp" alt="">
+            <figcaption>ตัวอย่างคอนเซ็ปต์เกม</figcaption>
+          </figure>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="compare-heading"><th colspan="2" id="compare-fit">เหมาะกับใคร</th></tr>
+      <tr>
+        <td headers="port-col compare-fit">มีผลงานแล้ว อยากเล่าให้เห็นตัวตน</td>
+        <td headers="game-col compare-fit">ยังไม่มีผลงาน อยากเริ่มจากไอเดีย</td>
+      </tr>
+      <tr class="compare-heading"><th colspan="2" id="compare-do">ในค่ายได้ทำอะไร</th></tr>
+      <tr>
+        <td headers="port-col compare-do"><span>เลือกและจัดหน้าผลงาน</span><span>ฝึกเล่าเรื่องและเขียน SOP</span><span>ซ้อมสัมภาษณ์</span></td>
+        <td headers="game-col compare-do"><span>คิดโจทย์ที่อยากทำ</span><span>ร่าง Wireframe และคอนเซ็ปต์</span><span>ฝึกเล่าไอเดียและนำเสนอ</span></td>
+      </tr>
+      <tr class="compare-heading"><th colspan="2" id="compare-result">สิ่งที่ได้กลับไป</th></tr>
+      <tr class="compare-result">
+        <td headers="port-col compare-result">พอร์ตที่พัฒนาขึ้น และได้ซ้อมสัมภาษณ์</td>
+        <td headers="game-col compare-result">ไอเดียโปรเจกต์และเทคนิคการนำเสนอ</td>
+      </tr>
+    </tbody>
+  </table>
 </section>
 
 <section class="road" id="incamp">
@@ -1074,7 +1067,6 @@ body.reg-in .top .btn{visibility:hidden}
   <div class="wrap">
     <h2 class="h2">เจอกันในค่าย</h2>
     <p class="amt">190<small>บาท</small></p>
-    <p class="group-offer">มา 3 คน <strong>เหลือคนละ 90 บาท</strong></p>
     <p class="pwhen">4–6 ธ.ค. 2569 ออนไลน์ผ่าน Discord</p>
     <a class="btn" href="https://www.hamsterhub.co/portcamp">สมัครค่าย</a>
     <p class="help">มีคำถาม <a href="https://page.line.me/jkm4247u?openQrModal=true">ทัก LINE ทีมงาน</a></p>
@@ -1101,28 +1093,6 @@ body.reg-in .top .btn{visibility:hidden}
   <div><b>190 บาท</b><small>4–6 ธ.ค. ออนไลน์</small></div>
   <a class="btn" href="https://www.hamsterhub.co/portcamp">สมัคร</a>
 </div>
-
-<dialog class="sheet" id="sh-pf" aria-labelledby="sh-pf-t"><div class="in">
-  <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <div class="sh-hero"><img src="img/pc/board-portfolio.jpg" alt=""></div>
-  <h3 id="sh-pf-t">มีผลงานแล้ว ทำพอร์ตให้โดดเด่น</h3>
-  <p class="who">เหมาะกับคนที่มีผลงานและอยากเล่าให้เห็นตัวตนชัดขึ้น</p>
-  <ol class="steps"><li><span class="si"><img src="img/pc/ex-2.webp" alt="" loading="lazy"><em>1</em></span><b>เล่าเรื่องผลงาน</b><span>ให้เห็นว่าน้องคิดยังไง</span></li><li><span class="si"><img src="img/pf-sop.webp" alt="" loading="lazy"><em>2</em></span><b>เขียน SOP</b><span>ทำไมอยากเข้าคณะนี้</span></li><li><span class="si"><img src="img/pf-content.webp" alt="" loading="lazy"><em>3</em></span><b>จัดหน้าพอร์ต</b><span>ผลงานเด่นอยู่หน้าแรก</span></li><li><span class="si"><img src="img/pf-interview.webp" alt="" loading="lazy"><em>4</em></span><b>ซ้อมสัมภาษณ์</b><span>ตอบคำถามกรรมการ</span></li></ol>
-  <p class="exn">ภาพประกอบและตัวอย่างพอร์ต</p>
-  <div class="get"><span>สิ่งที่ได้จาก Track นี้</span><b>พอร์ตที่พัฒนาขึ้นและได้ซ้อมสัมภาษณ์</b></div>
-  <a class="btn" href="https://www.hamsterhub.co/portcamp?track=portfolio">สมัครค่าย</a>
-</div></dialog>
-
-<dialog class="sheet" id="sh-pj" aria-labelledby="sh-pj-t"><div class="in">
-  <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <div class="sh-hero"><img src="img/pc/board-concept.jpg" alt=""></div>
-  <h3 id="sh-pj-t">ออกแบบโปรเจกต์แรกของตัวเอง</h3>
-  <p class="who">เหมาะกับคนที่อยากเริ่มสร้างผลงาน ฝึกใช้ความคิดสร้างสรรค์พัฒนาไอเดียของตัวเองในยุค AI</p>
-  <ol class="steps"><li><span class="si"><img src="img/pc/ideas-board.webp" alt="" loading="lazy"><em>1</em></span><b>พัฒนาไอเดีย</b><span>หาโจทย์ที่อยากแก้</span></li><li><span class="si"><img src="img/cc-character.webp" alt="" loading="lazy"><em>2</em></span><b>ออกแบบโปรเจกต์</b><span>กำหนดว่าใครใช้และใช้ทำอะไร</span></li><li><span class="si"><img src="img/cc-loop.webp" alt="" loading="lazy"><em>3</em></span><b>ร่าง Wireframe และคอนเซ็ปต์</b><span>สื่อไอเดียให้คนอื่นเห็นภาพ</span></li><li><span class="si"><img src="img/pc/pitch-stage.webp" alt="" loading="lazy"><em>4</em></span><b>ฝึกเล่าและนำเสนอ</b><span>อธิบายไอเดียให้เพื่อนเข้าใจ</span></li></ol>
-  <p class="exn">ภาพประกอบเป็นตัวอย่างคอนเซ็ปต์เกม</p>
-  <div class="get"><span>สิ่งที่ได้จาก Track นี้</span><b>ไอเดียโปรเจกต์และเทคนิคการนำเสนอ</b></div>
-  <a class="btn" href="https://www.hamsterhub.co/portcamp?track=project">สมัครค่าย</a>
-</div></dialog>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1157,7 +1127,7 @@ const FAQ=[
  ['อยู่ ม.5 แต่มีผลงานแล้ว เลือก Portfolio Track ได้ไหม?','ได้ เลือกตามสิ่งที่อยากทำในค่าย ถ้ามีผลงานแล้วและอยากพัฒนาพอร์ต เลือก Portfolio Track ได้เลย'],
  ['ยังไม่มีคณะในใจ สมัครได้ไหม?','ได้ วันที่ 6 ธ.ค. มี University Talk กับรุ่นพี่ และเลือกห้องพูดคุยตามความสนใจได้'],
  ['เข้าค่ายที่ไหน?','ค่ายจัดออนไลน์ผ่าน Discord วันที่ 4–6 ธ.ค. 2569'],
- ['ค่าสมัครเท่าไหร่?','สมัครคนเดียว 190 บาท มา 3 คน เหลือคนละ 90 บาท'],
+ ['ค่าสมัครเท่าไหร่?','ค่าสมัคร 190 บาทต่อคน'],
  ['เข้าค่ายแล้วติดมหาวิทยาลัยแน่ไหม?','การรับเข้าขึ้นอยู่กับเกณฑ์ของแต่ละมหาวิทยาลัย ค่ายช่วยให้ได้ฝึกพัฒนาผลงานและเตรียมตัวรอบพอร์ต']
 ];
 $('#faqList').innerHTML=FAQ.map(([q,a],i)=>`<div class="fq"><h3><button aria-expanded="false" aria-controls="fa${i}" id="fq${i}">${q}<i aria-hidden="true">+</i></button></h3><div class="a" id="fa${i}" role="region" aria-labelledby="fq${i}" hidden>${a}</div></div>`).join('');
