@@ -466,6 +466,27 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
 .sheet .btn{background:var(--orange);border:3px solid #000;border-radius:14px;box-shadow:4px 4px 0 #000;font-weight:800;min-height:56px}
 .sheet .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
 .sheet .x{border:2px solid #000}
+/* v18 sheets: no lines, picture-led */
+dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.sheet .in{padding:16px 16px 28px}
+.sheet .x{position:absolute;right:26px;top:26px;z-index:3;float:none;border:0!important;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.sh-hero{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:#f4f1ec}
+.sh-hero img{width:100%;height:100%;object-fit:cover}
+.sheet h3{margin:18px 6px 0;font-size:28px;line-height:1.2}
+.sheet .who{margin:6px 6px 0;font-size:16px}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.steps li{display:block!important;padding:8px 8px 14px;border:0!important;border-radius:18px;background:#f5f5f7;font-size:inherit}
+.steps li::before{display:none!important}
+.steps .si{position:relative;display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#fff}
+.steps .si img{width:100%;height:100%;object-fit:cover}
+.steps em{position:absolute;left:8px;top:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-style:normal;font-size:14px;font-weight:700}
+.steps b{display:block;margin:10px 4px 0;font-size:16px;line-height:1.3}
+.steps li>span:last-child{display:block;margin:2px 4px 0;font-size:13px;color:var(--mute-l)}
+.sheet .get{margin-top:14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:18px 20px;border:0!important;box-shadow:none!important;border-radius:18px;background:var(--orange);color:#fff}
+.sheet .get span{font-size:15px;font-weight:600;opacity:.9}
+.sheet .get b{margin:0;font-size:24px;color:#fff}
+.sheet .btn{margin-top:12px;background:#000!important;color:#fff;border:0!important;box-shadow:none!important;border-radius:16px}
+@media(min-width:735px){.sheet .in{padding:20px 20px 32px}.steps b{font-size:17px}}
 </style>
 </head>
 <body>
@@ -585,32 +606,22 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
 
 <dialog class="sheet" id="sh-pf" aria-labelledby="sh-pf-t"><div class="in">
   <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <p class="nm">Portfolio Track</p>
+  <div class="sh-hero"><img src="img/pc/board-portfolio.jpg" alt=""></div>
   <h3 id="sh-pf-t">มีผลงานแล้ว ทำให้เป็นพอร์ต</h3>
   <p class="who">เหมาะกับ ม.6 หรือใครก็ได้ที่มีผลงานอยู่แล้ว</p>
-  <ul>
-    <li><span class="th"><img src="img/pc/ex-2.webp" alt="" loading="lazy"></span><div><b>เล่าเรื่องผลงาน</b><span>เขียนให้คนอ่านเห็นว่าน้องคิดยังไง ไม่ใช่แค่ทำอะไร</span></div></li>
-    <li><span class="th"><img src="img/pf-sop.webp" alt="" loading="lazy"></span><div><b>เขียน SOP</b><span>จดหมายบอกว่าทำไมอยากเข้าคณะนี้</span></div></li>
-    <li><span class="th"><img src="img/pf-content.webp" alt="" loading="lazy"></span><div><b>จัดหน้าพอร์ต</b><span>เลือกผลงานเด่นไว้หน้าแรก อ่านง่าย</span></div></li>
-    <li><span class="th"><img src="img/pf-interview.webp" alt="" loading="lazy"></span><div><b>ซ้อมสัมภาษณ์กับกรรมการ</b><span>ฝึกตอบคำถามและเล่าผลงานด้วยปากเปล่า</span></div></li>
-  </ul>
-  <div class="get"><small>ได้กลับบ้าน</small><b>พอร์ต 1 เล่ม</b></div>
-  <a class="btn" href="https://www.hamsterhub.co/portcamp?track=portfolio">สมัคร Portfolio Track</a>
+  <ol class="steps"><li><span class="si"><img src="img/pc/ex-2.webp" alt="" loading="lazy"><em>1</em></span><b>เล่าเรื่องผลงาน</b><span>ให้เห็นว่าน้องคิดยังไง</span></li><li><span class="si"><img src="img/pf-sop.webp" alt="" loading="lazy"><em>2</em></span><b>เขียน SOP</b><span>ทำไมอยากเข้าคณะนี้</span></li><li><span class="si"><img src="img/pf-content.webp" alt="" loading="lazy"><em>3</em></span><b>จัดหน้าพอร์ต</b><span>ผลงานเด่นอยู่หน้าแรก</span></li><li><span class="si"><img src="img/pf-interview.webp" alt="" loading="lazy"><em>4</em></span><b>ซ้อมสัมภาษณ์</b><span>ตอบคำถามกรรมการ</span></li></ol>
+  <div class="get"><span>ได้กลับบ้าน</span><b>พอร์ต 1 เล่ม</b></div>
+  <a class="btn" href="https://www.hamsterhub.co/portcamp?track=portfolio">สมัครค่าย</a>
 </div></dialog>
 
 <dialog class="sheet" id="sh-pj" aria-labelledby="sh-pj-t"><div class="in">
   <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <p class="nm">Project Track</p>
+  <div class="sh-hero"><img src="img/pc/board-concept.jpg" alt=""></div>
   <h3 id="sh-pj-t">ยังไม่มีผลงาน เริ่มจากคอนเซ็ปเกม</h3>
-  <p class="who">เหมาะกับ ม.4–5 ที่ยังไม่มีผลงาน ไม่ต้องมีพื้นฐาน</p>
-  <ul>
-    <li><span class="th"><img src="img/pc/ideas-board.webp" alt="" loading="lazy"></span><div><b>คิดไอเดียเกม</b><span>เริ่มจากสิ่งที่ชอบ แล้วคิดเป็นเกม</span></div></li>
-    <li><span class="th"><img src="img/cc-character.webp" alt="" loading="lazy"></span><div><b>ออกแบบด่านและตัวละคร</b><span>วาดให้คนอื่นเห็นภาพว่าเกมหน้าตาเป็นยังไง</span></div></li>
-    <li><span class="th"><img src="img/cc-loop.webp" alt="" loading="lazy"></span><div><b>วางระบบเกม</b><span>ผู้เล่นทำอะไร ได้อะไร แล้วเล่นต่อยังไง</span></div></li>
-    <li><span class="th"><img src="img/pc/pitch-stage.webp" alt="" loading="lazy"></span><div><b>นำเสนอคอนเซ็ป</b><span>เล่าไอเดียให้เพื่อนและพี่ในค่ายฟัง</span></div></li>
-  </ul>
-  <div class="get"><small>ได้กลับบ้าน</small><b>คอนเซ็ปเกม 1 ชิ้น</b></div>
-  <a class="btn" href="https://www.hamsterhub.co/portcamp?track=project">สมัคร Project Track</a>
+  <p class="who">เหมาะกับ ม.4–5 ไม่ต้องมีพื้นฐาน</p>
+  <ol class="steps"><li><span class="si"><img src="img/pc/ideas-board.webp" alt="" loading="lazy"><em>1</em></span><b>คิดไอเดียเกม</b><span>เริ่มจากสิ่งที่ชอบ</span></li><li><span class="si"><img src="img/cc-character.webp" alt="" loading="lazy"><em>2</em></span><b>ออกแบบด่านและตัวละคร</b><span>ให้คนอื่นเห็นภาพ</span></li><li><span class="si"><img src="img/cc-loop.webp" alt="" loading="lazy"><em>3</em></span><b>วางระบบเกม</b><span>ผู้เล่นทำอะไร ได้อะไร</span></li><li><span class="si"><img src="img/pc/pitch-stage.webp" alt="" loading="lazy"><em>4</em></span><b>นำเสนอคอนเซ็ป</b><span>เล่าให้เพื่อนในค่ายฟัง</span></li></ol>
+  <div class="get"><span>ได้กลับบ้าน</span><b>คอนเซ็ปเกม 1 ชิ้น</b></div>
+  <a class="btn" href="https://www.hamsterhub.co/portcamp?track=project">สมัครค่าย</a>
 </div></dialog>
 
 <script>
