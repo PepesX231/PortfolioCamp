@@ -72,26 +72,17 @@ body.reg-in .top .btn{opacity:0;pointer-events:none}
 .hero .cta{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .hero .cta small{font-size:14px;color:var(--mute-d)}
 
-/* track banner (client ref): picture, track tag, big outcome, callouts, question strip */
-.tracks{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;max-width:1240px;margin:48px auto 0;padding:0 var(--pad);text-align:left}
-.or{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--orange);color:#fff;font-size:15px;font-weight:700}
-.tk{position:relative;display:block;width:100%;padding:0;border:0;border-radius:var(--r-lg);overflow:hidden;background:#111;cursor:pointer;aspect-ratio:16/11.5;text-align:left}
-.tk>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tk .top-wash{position:absolute;inset:0 0 auto;height:48%;pointer-events:none}
-.tk.pf .top-wash{background:linear-gradient(180deg,rgba(255,250,244,.96) 0%,rgba(255,250,244,.8) 55%,rgba(255,250,244,0) 100%)}
-.tk.pj .top-wash{background:linear-gradient(180deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,0) 100%)}
-.tk .ttl{position:absolute;left:22px;top:20px;right:22px}
-.tk .nm{display:inline-block;padding:4px 8px;border-radius:6px;background:var(--orange);color:#fff;font-size:13px;font-weight:600;line-height:1.2}
-.tk .out{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:40px;line-height:1.1;font-weight:700}
-.tk.pf .out{color:var(--ink)}
-.tk.pj .out{color:#fff}
-.tk .out img{height:1.15em;width:auto}
-.tk .pt{position:absolute;transform:translate(-8px,-50%);display:flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
-.tk .pt::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--orange)}
-.tk .q{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 20px;background:var(--orange);color:#fff;font-size:17px;font-weight:600}
-.tk .q i{font-style:normal;font-weight:500;font-size:15px;white-space:nowrap}
-.tk .tag{position:absolute;right:12px;top:14px}
-.tk.pf .tag{background:rgba(0,0,0,.55)}
+/* tracks: no boxes, two side by side */
+.tracks{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:24px;max-width:1080px;margin:40px auto 0;padding:0 var(--pad)}
+.or{align-self:center;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--orange);color:#fff;font-size:15px;font-weight:700}
+.tk{display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;color:var(--paper);cursor:pointer;text-align:center}
+.tk .nm{display:inline-block;padding:4px 10px;border-radius:6px;background:var(--orange);color:#fff;font-size:14px;font-weight:600;line-height:1.3}
+.tk .out{margin-top:10px;font-size:34px;line-height:1.2;font-weight:700;text-wrap:balance}
+.tk img{width:100%;height:auto;margin-top:12px}
+.tk .q{margin-top:8px;font-size:17px;color:var(--mute-d);text-wrap:balance}
+.tk .more{margin-top:10px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--line-d);font-size:15px;font-weight:500}
+.tk:hover .more{background:#3a3a3c}
+.hero .cta small{display:block}
 
 /* student works (client ref: one big framed shot + name + credit, then a row) */
 .big{max-width:900px;margin:0 auto}
@@ -191,16 +182,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
   .head{margin-bottom:32px}
   .hero{padding:88px 0 48px}
   .eyebrow{font-size:15px}
-  .hero h1{font-size:44px}
   .hero .meta{font-size:17px;margin-top:12px}
-  .tracks{grid-template-columns:1fr;gap:12px;margin-top:32px}
-  .or{margin:0 auto}
-  .tk{aspect-ratio:4/3.6;border-radius:24px}
-  .tk .ttl{left:16px;top:16px}
-  .tk .out{font-size:30px}
-  .tk .pt{font-size:12px;padding:4px 9px 4px 7px}
-  .tk .q{font-size:16px;padding:10px 16px}
-  .tk .q i{font-size:14px}
   .row figure{flex-basis:78%}
   .posters figure{flex-basis:44%}
   .cards{grid-template-columns:1fr;gap:16px}
@@ -218,6 +200,30 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
   .top .btn{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* apple-style gallery cards: words on top, picture fills the rest */
+.gal{margin-top:0}
+.gal .gc{flex:0 0 372px;height:500px;position:relative;scroll-snap-align:start;border-radius:var(--r-lg);overflow:hidden;background:#fff}
+.gal .gc.dk{background:#000}
+.gal .gt{position:relative;z-index:1;padding:28px 28px 0;font-size:21px;line-height:1.35;font-weight:600;color:var(--mute-l);text-wrap:pretty}
+.gal .gt b{color:var(--ink)}
+.gal .dk .gt{color:var(--mute-d)}.gal .dk .gt b{color:#fff}
+.gal .gm{position:absolute;left:0;right:0;bottom:0;height:66%}
+.gal .gm img{width:100%;height:100%;object-fit:cover}
+.gal .gm .tag{position:absolute;left:16px;bottom:16px}
+.light-p button{background:#e8e8ed;color:var(--ink)}
+@media(max-width:734px){
+  .hero h1{font-size:40px}
+  .tracks{gap:8px;margin-top:28px;padding:0 12px}
+  .or{width:32px;height:32px;font-size:12px}
+  .tk .nm{font-size:12px;padding:3px 7px}
+  .tk .out{margin-top:8px;font-size:19px}
+  .tk img{margin-top:8px}
+  .tk .q{font-size:13px;margin-top:4px;min-height:2.9em}
+  .tk .q .nw{display:block}
+  .tk .more{min-height:40px;padding:0 14px;font-size:13px;margin-top:8px}
+  .gal .gc{flex-basis:84%;height:440px}
+  .gal .gt{font-size:19px;padding:24px 22px 0}
+}
 </style>
 </head>
 <body>
@@ -235,24 +241,20 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
   <p class="meta">ค่ายออนไลน์ 4–6 ธ.ค. 2569 ราคา 190 บาท</p>
 
   <div class="tracks" id="tracks">
-    <button class="tk pf" type="button" data-sheet="sh-pf" aria-haspopup="dialog" aria-label="Portfolio Track ได้พอร์ต 1 เล่ม ดูรายละเอียด">
-      <img src="img/pc/board-portfolio.jpg" alt="">
-      <span class="top-wash"></span>
-      <span class="ttl"><span class="nm">Portfolio Track</span><span class="out"><img src="img/pc/tcas70.webp" alt="TCAS 70">ได้พอร์ต 1 เล่ม</span></span>
-      <span class="pt" style="left:30%;top:62%">ซ้อมสัมภาษณ์กับกรรมการ</span>
-      <span class="pt" style="left:60%;top:44%">จัดหน้าพอร์ต</span>
-      <span class="pt" style="left:70%;top:72%">เขียน SOP</span>
-      <span class="tag">ภาพตัวอย่าง</span><span class="q">มีผลงานแล้ว แต่ยังไม่มีพอร์ต?<i>ดูรายละเอียด +</i></span>
+    <button class="tk" type="button" data-sheet="sh-pf" aria-haspopup="dialog" aria-label="Portfolio Track ได้พอร์ต 1 เล่ม ดูรายละเอียด">
+      <span class="nm">Portfolio Track</span>
+      <span class="out">ได้พอร์ต 1 เล่ม</span>
+      <img src="img/pc/hero-portfolio.jpg" alt="">
+      <span class="q"><span class="nw">มีผลงานแล้ว</span> <span class="nw">แต่ยังไม่มีพอร์ต?</span></span>
+      <span class="more">ดูรายละเอียด +</span>
     </button>
     <span class="or" aria-hidden="true">หรือ</span>
-    <button class="tk pj" type="button" data-sheet="sh-pj" aria-haspopup="dialog" aria-label="Project Track ได้คอนเซ็ปเกม 1 ชิ้น ดูรายละเอียด">
-      <img src="img/pc/board-concept.jpg" alt="">
-      <span class="top-wash"></span>
-      <span class="ttl"><span class="nm">Project Track</span><span class="out">ได้คอนเซ็ปเกม 1 ชิ้น</span></span>
-      <span class="pt" style="left:18%;top:46%">ออกแบบด่าน</span>
-      <span class="pt" style="left:24%;top:76%">ออกแบบตัวละคร</span>
-      <span class="pt" style="left:62%;top:58%">วางระบบเกม</span>
-      <span class="tag">ภาพตัวอย่าง</span><span class="q">ยังไม่มีผลงาน อยากเริ่มคิดเกม?<i>ดูรายละเอียด +</i></span>
+    <button class="tk" type="button" data-sheet="sh-pj" aria-haspopup="dialog" aria-label="Project Track ได้คอนเซ็ปเกม 1 ชิ้น ดูรายละเอียด">
+      <span class="nm">Project Track</span>
+      <span class="out">ได้คอนเซ็ปเกม 1 ชิ้น</span>
+      <img src="img/pc/hero-concept.jpg" alt="">
+      <span class="q"><span class="nw">ยังไม่มีผลงาน</span> <span class="nw">อยากเริ่มคิดเกม?</span></span>
+      <span class="more">ดูรายละเอียด +</span>
     </button>
   </div>
   <div class="cta"><a class="btn" href="https://www.hamsterhub.co/portcamp">สมัครค่าย</a><small>เลือก Track ได้ตอนสมัคร</small></div>
@@ -284,17 +286,17 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
 </section>
 
 <section class="sec light" id="incamp">
-  <div class="wrap">
-    <div class="c head">
-      <h2 class="h2">3 วันในค่ายมีอะไร</h2>
-      <p class="lead"><span class="nw">เรียนออนไลน์ผ่าน Discord</span> <span class="nw">และ HamsVillage</span> <span class="nw">ไม่ต้องเดินทาง</span></p>
-    </div>
-    <div class="cards">
-      <article class="card"><div class="fr"><img src="img/pc/hv-2-opt.webp" alt="ภาพในเกม HamsVillage" loading="lazy"></div><div class="tx"><h3>เรียนในหมู่บ้านออนไลน์</h3><p>เดิน ทำภารกิจ และดูงานเพื่อนใน HamsVillage</p></div></article>
-      <article class="card"><div class="fr" style="background:#000"><img src="img/pc/seniors-fan.jpg" alt="โปสเตอร์รุ่นพี่ DEK69" loading="lazy"></div><div class="tx"><h3>คุยกับรุ่นพี่มหาลัยทุกคืน</h3><p>ถามได้ว่าคณะเรียนอะไร รุ่นพี่เตรียมพอร์ตแบบไหน</p></div></article>
-      <article class="card"><div class="fr"><img src="img/pc/booth.webp" alt="" loading="lazy"><span class="tag">ภาพตัวอย่าง</span></div><div class="tx"><h3>เปิดบูธโชว์ผลงานวันสุดท้าย</h3><p>โชว์พอร์ตหรือคอนเซ็ปเกมให้เพื่อนในค่าย</p></div></article>
-    </div>
+  <div class="wrap head">
+    <h2 class="h2">3 วันในค่ายมีอะไร</h2>
+    <p class="lead"><span class="nw">เรียนออนไลน์ผ่าน Discord</span> <span class="nw">และ HamsVillage</span> <span class="nw">ไม่ต้องเดินทาง</span></p>
   </div>
+  <div class="row gal" id="campRow" aria-label="สิ่งที่มีในค่าย">
+    <article class="gc"><p class="gt"><b>เรียนในหมู่บ้านออนไลน์</b> เดิน ทำภารกิจ และดูงานเพื่อนใน HamsVillage</p><div class="gm"><img src="img/pc/hv-2-opt.webp" alt="ภาพในเกม HamsVillage" loading="lazy"></div></article>
+    <article class="gc dk"><p class="gt"><b>คุยกับรุ่นพี่มหาลัยทุกคืน</b> ถามได้ว่าคณะเรียนอะไร รุ่นพี่เตรียมพอร์ตแบบไหน</p><div class="gm"><img src="img/pc/seniors-fan.jpg" alt="โปสเตอร์รุ่นพี่ DEK69" loading="lazy"></div></article>
+    <article class="gc"><p class="gt"><b>ดูพอร์ตจริงของรุ่นพี่</b> เปิดให้ดูว่าเลือกผลงานและเล่าเรื่องยังไง</p><div class="gm"><img src="img/pc/ex-5.webp" alt="ปกพอร์ตจริงของรุ่นพี่" loading="lazy" style="object-position:50% 20%"></div></article>
+    <article class="gc"><p class="gt"><b>เปิดบูธโชว์ผลงานวันสุดท้าย</b> โชว์พอร์ตหรือคอนเซ็ปเกมให้เพื่อนในค่าย</p><div class="gm"><img src="img/pc/booth.webp" alt="" loading="lazy"><span class="tag">ภาพตัวอย่าง</span></div></article>
+  </div>
+  <div class="paddles light-p" data-row="campRow"><button type="button" aria-label="ก่อนหน้า" data-d="-1"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" aria-label="ถัดไป" data-d="1"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </section>
 
 <section class="sec" id="seniors">
