@@ -308,6 +308,36 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
   .tk .pick i{right:8px;width:26px;height:26px}
   .chips li{font-size:15px;padding:8px 12px}
 }
+/* v12: pictures for every detail */
+.st.noimg{grid-template-columns:1fr!important}
+.st.noimg .sx{padding:30px 30px 28px}
+.pt{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.pt li{display:flex;flex-direction:column}
+.pt .pi{display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--paper)}
+.pt img{width:100%;height:100%;object-fit:cover}
+.pt small{margin-top:8px;font-size:13px;font-weight:700;color:#b45309}
+.pt b{margin-top:2px;font-size:17px;line-height:1.3;color:var(--ink)}
+.pt small+b{margin-top:0}
+.pt li>b:first-of-type:not(small+b){margin-top:8px}
+.st.noimg .pt{grid-template-columns:repeat(3,1fr)}
+.cl{margin-top:22px;font-size:17px;font-weight:700;color:var(--ink)}
+.cl:first-of-type{margin-top:16px}
+.cl+.pt{margin-top:10px}
+.exn{margin-top:12px;font-size:12px;color:var(--mute-l)}
+.sheet li{grid-template-columns:64px 1fr;gap:14px;align-items:center}
+.sheet li::before{display:none}
+.sheet .th{width:64px;height:64px;border-radius:14px;overflow:hidden;background:var(--paper)}
+.sheet .th img{width:100%;height:100%;object-fit:cover}
+@media(max-width:734px){
+  .pt{grid-template-columns:1fr 1fr;gap:8px}
+  .st.noimg .pt,.pt.c3{grid-template-columns:repeat(3,1fr);gap:6px}
+  .pt.c3 b{font-size:14px}
+  .pt.c3 small{font-size:12px}
+  .st.noimg .sx{padding:22px 12px 16px}
+  .st.noimg .pt b{font-size:14px}
+  .pt .pi{border-radius:14px}
+  .pt b{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -361,19 +391,19 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
   <div class="wrap story">
     <article class="st">
       <div class="sm"><img src="img/pc/hv-2-opt.webp" alt="ภาพในเกม HamsVillage" loading="lazy"></div>
-      <div class="sx"><span class="when">ตลอด 3 วัน</span><h3>เรียนในหมู่บ้านออนไลน์</h3><ul class="chips"><li>Project Zone</li><li>Portfolio Zone</li><li>University Zone</li><li>ทำภารกิจ</li></ul></div>
+      <div class="sx"><span class="when">ตลอด 3 วัน</span><h3>เรียนในหมู่บ้านออนไลน์</h3><ul class="pt"><li><span class="pi"><img src="img/hv-squad.jpg" alt="" loading="lazy"></span><small>โซน</small><b>Project Zone</b></li><li><span class="pi"><img src="img/g-folder.jpg" alt="" loading="lazy"></span><small>โซน</small><b>Portfolio Zone</b></li><li><span class="pi"><img src="img/pc/university-lecture-hall.webp" alt="" loading="lazy"></span><small>โซน</small><b>University Zone</b></li><li><span class="pi"><img src="img/quest-app.jpg" alt="" loading="lazy"></span><small>ระหว่างค่าย</small><b>ทำภารกิจ</b></li></ul></div>
     </article>
     <article class="st">
       <div class="sm dk"><img src="img/pc/seniors-fan.jpg" alt="โปสเตอร์รุ่นพี่ DEK69" loading="lazy"></div>
-      <div class="sx"><span class="when">ทุกคืน</span><h3>คุยกับรุ่นพี่มหาลัย</h3><ul class="chips"><li><b>4 ธ.ค.</b> รู้จักคณะ</li><li><b>5 ธ.ค.</b> ดูพอร์ตจริง</li><li><b>6 ธ.ค.</b> ถามตอบ</li></ul></div>
+      <div class="sx"><span class="when">ทุกคืน</span><h3>คุยกับรุ่นพี่มหาลัย</h3><ul class="pt c3"><li><span class="pi"><img src="img/pc/university-lecture-hall.webp" alt="" loading="lazy"></span><small>4 ธ.ค. 19:30</small><b>รู้จักคณะ</b></li><li><span class="pi"><img src="img/pc/senior-port.jpg" alt="" loading="lazy"></span><small>5 ธ.ค. 19:00</small><b>ดูพอร์ตจริง</b></li><li><span class="pi"><img src="img/r-talk.jpg" alt="" loading="lazy"></span><small>6 ธ.ค. 19:00</small><b>ถามตอบ</b></li></ul></div>
     </article>
-    <article class="st">
-      <div class="sm dk"><img src="img/pc/tracks-both.jpg" alt="ภาพตัวอย่างงานของทั้งสอง Track" loading="lazy" style="object-fit:contain"><span class="tag">ภาพตัวอย่าง</span></div>
-      <div class="sx"><span class="when">5 ธ.ค.</span><h3>ลงมือทำงานของตัวเอง</h3><p class="cl">Portfolio Track</p><ul class="chips"><li>เขียน SOP</li><li>จัดหน้าพอร์ต</li><li>ซ้อมสัมภาษณ์</li></ul><p class="cl">Project Track</p><ul class="chips"><li>คิดไอเดียเกม</li><li>ออกแบบด่าน</li><li>วางระบบเกม</li></ul></div>
+    <article class="st noimg">
+      
+      <div class="sx"><span class="when">5 ธ.ค.</span><h3>ลงมือทำงานของตัวเอง</h3><p class="cl">Portfolio Track ได้พอร์ต 1 เล่ม</p><ul class="pt"><li><span class="pi"><img src="img/pf-sop.webp" alt="" loading="lazy" style="object-position:50% 8%"></span><b>เขียน SOP</b></li><li><span class="pi"><img src="img/pf-content.webp" alt="" loading="lazy" style="object-position:20% 10%"></span><b>จัดหน้าพอร์ต</b></li><li><span class="pi"><img src="img/pf-interview.webp" alt="" loading="lazy"></span><b>ซ้อมสัมภาษณ์</b></li></ul><p class="cl">Project Track ได้คอนเซ็ปเกม</p><ul class="pt"><li><span class="pi"><img src="img/pc/ideas-board.webp" alt="" loading="lazy"></span><b>คิดไอเดียเกม</b></li><li><span class="pi"><img src="img/cc-level.webp" alt="" loading="lazy"></span><b>ออกแบบด่าน</b></li><li><span class="pi"><img src="img/cc-loop.webp" alt="" loading="lazy"></span><b>วางระบบเกม</b></li></ul><p class="exn">ภาพในกรอบเล็กเป็นภาพตัวอย่าง</p></div>
     </article>
     <article class="st">
       <div class="sm"><img src="img/pc/booth.webp" alt="" loading="lazy"><span class="tag">ภาพตัวอย่าง</span></div>
-      <div class="sx"><span class="when">6 ธ.ค.</span><h3>เปิดบูธโชว์ผลงาน</h3><ul class="chips"><li><b>15:00</b> ส่งงาน</li><li><b>16:00</b> เปิดบูธ</li></ul></div>
+      <div class="sx"><span class="when">6 ธ.ค.</span><h3>เปิดบูธโชว์ผลงาน</h3><ul class="pt"><li><span class="pi"><img src="img/g-learn.jpg" alt="" loading="lazy"></span><small>15:00</small><b>ส่งงาน</b></li><li><span class="pi"><img src="img/pc/pitch-stage.webp" alt="" loading="lazy"></span><small>16:00</small><b>โชว์งานที่บูธ</b></li></ul></div>
     </article>
   </div>
 </section>
@@ -422,10 +452,10 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
   <h3 id="sh-pf-t">มีผลงานแล้ว ทำให้เป็นพอร์ต</h3>
   <p class="who">เหมาะกับ ม.6 หรือใครก็ได้ที่มีผลงานอยู่แล้ว</p>
   <ul>
-    <li><div><b>เล่าเรื่องผลงาน</b><span>เขียนให้คนอ่านเห็นว่าน้องคิดยังไง ไม่ใช่แค่ทำอะไร</span></div></li>
-    <li><div><b>เขียน SOP</b><span>จดหมายบอกว่าทำไมอยากเข้าคณะนี้</span></div></li>
-    <li><div><b>จัดหน้าพอร์ต</b><span>เลือกผลงานเด่นไว้หน้าแรก อ่านง่าย</span></div></li>
-    <li><div><b>ซ้อมสัมภาษณ์กับกรรมการ</b><span>ฝึกตอบคำถามและเล่าผลงานด้วยปากเปล่า</span></div></li>
+    <li><span class="th"><img src="img/pc/ex-2.webp" alt="" loading="lazy"></span><div><b>เล่าเรื่องผลงาน</b><span>เขียนให้คนอ่านเห็นว่าน้องคิดยังไง ไม่ใช่แค่ทำอะไร</span></div></li>
+    <li><span class="th"><img src="img/pf-sop.webp" alt="" loading="lazy"></span><div><b>เขียน SOP</b><span>จดหมายบอกว่าทำไมอยากเข้าคณะนี้</span></div></li>
+    <li><span class="th"><img src="img/pf-content.webp" alt="" loading="lazy"></span><div><b>จัดหน้าพอร์ต</b><span>เลือกผลงานเด่นไว้หน้าแรก อ่านง่าย</span></div></li>
+    <li><span class="th"><img src="img/pf-interview.webp" alt="" loading="lazy"></span><div><b>ซ้อมสัมภาษณ์กับกรรมการ</b><span>ฝึกตอบคำถามและเล่าผลงานด้วยปากเปล่า</span></div></li>
   </ul>
   <div class="get"><small>ได้กลับบ้าน</small><b>พอร์ต 1 เล่ม</b></div>
   <a class="btn" href="https://www.hamsterhub.co/portcamp?track=portfolio">สมัคร Portfolio Track</a>
@@ -437,10 +467,10 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
   <h3 id="sh-pj-t">ยังไม่มีผลงาน เริ่มจากคอนเซ็ปเกม</h3>
   <p class="who">เหมาะกับ ม.4–5 ที่ยังไม่มีผลงาน ไม่ต้องมีพื้นฐาน</p>
   <ul>
-    <li><div><b>คิดไอเดียเกม</b><span>เริ่มจากสิ่งที่ชอบ แล้วคิดเป็นเกม</span></div></li>
-    <li><div><b>ออกแบบด่านและตัวละคร</b><span>วาดให้คนอื่นเห็นภาพว่าเกมหน้าตาเป็นยังไง</span></div></li>
-    <li><div><b>วางระบบเกม</b><span>ผู้เล่นทำอะไร ได้อะไร แล้วเล่นต่อยังไง</span></div></li>
-    <li><div><b>นำเสนอคอนเซ็ป</b><span>เล่าไอเดียให้เพื่อนและพี่ในค่ายฟัง</span></div></li>
+    <li><span class="th"><img src="img/pc/ideas-board.webp" alt="" loading="lazy"></span><div><b>คิดไอเดียเกม</b><span>เริ่มจากสิ่งที่ชอบ แล้วคิดเป็นเกม</span></div></li>
+    <li><span class="th"><img src="img/cc-character.webp" alt="" loading="lazy"></span><div><b>ออกแบบด่านและตัวละคร</b><span>วาดให้คนอื่นเห็นภาพว่าเกมหน้าตาเป็นยังไง</span></div></li>
+    <li><span class="th"><img src="img/cc-loop.webp" alt="" loading="lazy"></span><div><b>วางระบบเกม</b><span>ผู้เล่นทำอะไร ได้อะไร แล้วเล่นต่อยังไง</span></div></li>
+    <li><span class="th"><img src="img/pc/pitch-stage.webp" alt="" loading="lazy"></span><div><b>นำเสนอคอนเซ็ป</b><span>เล่าไอเดียให้เพื่อนและพี่ในค่ายฟัง</span></div></li>
   </ul>
   <div class="get"><small>ได้กลับบ้าน</small><b>คอนเซ็ปเกม 1 ชิ้น</b></div>
   <a class="btn" href="https://www.hamsterhub.co/portcamp?track=project">สมัคร Project Track</a>
