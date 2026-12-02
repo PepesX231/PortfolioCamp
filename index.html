@@ -858,6 +858,100 @@ body.reg-in .top .btn{visibility:hidden}
  .track-summary{margin-bottom:12px}
  #tracks .or2{width:48px;height:48px;margin:0}
 }
+/* Pinned portfolio pages and game sketches flank the camp headline. */
+.hero.camp-intro{
+  --intro-art-width:clamp(200px,26vw,425px);
+  grid-template-rows:1fr auto;
+  padding:78px 18px 18px;
+  isolation:isolate;
+}
+.camp-intro::before{
+  inset:0;transform:none;width:auto;height:auto;z-index:-1;
+  background:radial-gradient(ellipse at 10% 48%,#34172c 0%,transparent 32%),
+    radial-gradient(ellipse at 90% 47%,#142544 0%,transparent 33%),
+    radial-gradient(ellipse at 50% 53%,#241307 0%,transparent 40%);
+}
+.camp-intro-content{z-index:2}
+.camp-intro h1{font-size:clamp(43px,5.35vw,104px)}
+.intro-art{
+  position:absolute;z-index:1;top:51%;width:var(--intro-art-width);
+  aspect-ratio:1/1.16;transform:translateY(-50%);pointer-events:none;
+}
+.intro-art-portfolio{left:clamp(8px,3vw,60px);--art-ink:#f598ac;--paper:#eaa2b0;--tilt:-11deg}
+.intro-art-project{right:clamp(8px,3vw,60px);--art-ink:#88b1ef;--paper:#88a7da;--tilt:11deg}
+.art-paper,.art-print,.art-person,.art-swoop,.art-star,.art-spark{position:absolute}
+.art-paper{
+  inset:11% 13% 17% 7%;background:var(--paper);transform:rotate(var(--tilt));
+  clip-path:polygon(2% 1%,47% 3%,98% 0%,97% 31%,100% 70%,96% 95%,70% 97%,36% 94%,20% 100%,0% 94%,2% 61%,0 15%);
+  opacity:.74;
+}
+.intro-art-portfolio .art-paper{background:repeating-linear-gradient(0deg,transparent 0 14px,#a84b6938 14px 15px),#eeadb9}
+.intro-art-project .art-paper{background:repeating-linear-gradient(0deg,transparent 0 12px,#c9d8ff30 12px 13px),repeating-linear-gradient(90deg,transparent 0 12px,#c9d8ff30 12px 13px),#415f90}
+.art-print{margin:0;background:#f4e8dc;padding:2%;box-shadow:0 10px 22px #0009}
+.art-print img{width:100%;height:100%;object-fit:cover}
+.art-print::after{
+  content:"";position:absolute;left:39%;top:-4%;width:34%;height:13%;
+  background:#dec387dc;transform:rotate(-7deg);
+  clip-path:polygon(2% 0,99% 4%,95% 25%,100% 54%,95% 74%,98% 100%,0 95%,4% 79%,1% 51%,4% 31%);
+}
+.art-print-back{width:55%;height:67%;top:12%;left:9%;transform:rotate(-12deg)}
+.intro-art-portfolio .art-print-back img{object-position:50% 12%}
+.art-print-front{width:55%;height:58%;top:17%;right:6%;transform:rotate(9deg)}
+.intro-art-portfolio .art-print-front img{object-position:50% 8%}
+.intro-art-project .art-print-back{width:75%;height:39%;left:17%;top:47%;transform:rotate(6deg)}
+.intro-art-project .art-print-front{width:79%;height:61%;left:8%;top:10%;transform:rotate(10deg)}
+.intro-art-project .art-print::after{background:#aac4f0e3}
+.art-person{
+  z-index:2;bottom:4%;left:0;width:44%;height:auto;transform:rotate(-7deg);
+  filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 9px 13px #0008);
+}
+.intro-art-project .art-person{left:auto;right:1%;transform:rotate(8deg)}
+.art-swoop{width:52%;height:26%;bottom:7%;right:0;border:2px dashed var(--art-ink);border-top:0;border-left:0;border-radius:0 0 65% 50%;transform:rotate(-20deg);opacity:.85}
+.intro-art-project .art-swoop{right:auto;left:0;transform:scaleX(-1) rotate(-20deg)}
+.art-star,.art-spark{
+  z-index:3;top:1%;right:1%;width:13%;aspect-ratio:1;background:var(--art-ink);
+  clip-path:polygon(50% 0,61% 37%,99% 28%,73% 55%,98% 77%,62% 70%,50% 100%,39% 69%,2% 80%,28% 53%,1% 29%,37% 37%);
+  transform:rotate(-11deg);
+}
+.art-spark{width:8%;top:78%;right:1%;transform:rotate(12deg);background:#fff0c8}
+.intro-art-project .art-star{left:0;right:auto}
+.intro-art-project .art-spark{left:4%;right:auto;background:#b4e3ff}
+.hero-scroll{
+  z-index:3;display:inline-flex;align-items:center;gap:9px;min-height:44px;
+  padding:0 10px;color:#f3d2b9;text-decoration:none;font-size:15px;font-weight:700;
+}
+.hero-scroll::after{
+  content:"";width:10px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;
+  transform:translateY(-3px) rotate(45deg);
+}
+.hero-scroll:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.track-time{margin:8px 0 28px;padding:0 12px;color:#d6b6a2;font-size:16px}
+#choose-track .h2{padding:0 12px}
+.stop-note{text-wrap:balance}
+@media(min-width:735px){
+  #rd>.stop:nth-of-type(odd) :is(.pic2,.tx){margin-left:10%;margin-right:auto}
+  #rd>.stop:nth-of-type(even) :is(.pic2,.tx){margin-left:auto;margin-right:10%}
+}
+@media(max-width:1180px) and (min-width:735px){
+  .hero.camp-intro{--intro-art-width:clamp(155px,24vw,280px)}
+  .intro-art-portfolio{left:1%}
+  .intro-art-project{right:1%}
+  .camp-intro h1{font-size:clamp(43px,5.75vw,69px)}
+}
+@media(max-width:734px){
+  .hero.camp-intro{--intro-art-width:clamp(112px,36vw,220px);padding-top:68px}
+  .intro-art{top:clamp(69px,16svh,140px);transform:none}
+  .intro-art-portfolio{left:11%}
+  .intro-art-project{right:11%}
+  .camp-intro-content{padding-top:clamp(130px,22svh,188px)}
+  .camp-intro h1{font-size:clamp(36px,8.8vw,50px)}
+  .track-time{margin-bottom:24px;font-size:14px}
+}
+@media(max-width:734px) and (max-height:660px){
+  .hero.camp-intro{--intro-art-width:clamp(94px,29vw,150px);padding-bottom:8px}
+  .intro-art{top:65px}
+  .camp-intro-content{padding-top:128px}
+}
 </style>
 </head>
 <body>
@@ -870,28 +964,45 @@ body.reg-in .top .btn{visibility:hidden}
 
 <main>
 <section class="hero camp-intro" id="hero">
+  <div class="intro-art intro-art-portfolio" aria-hidden="true">
+    <div class="art-paper art-paper-back"></div>
+    <figure class="art-print art-print-back"><img src="img/pf-content.webp" alt="" width="180" height="230"></figure>
+    <figure class="art-print art-print-front"><img src="img/pf-sop.webp" alt="" width="230" height="180"></figure>
+    <img class="art-person" src="img/pc/a-girl2.png" alt="" width="378" height="561">
+    <i class="art-swoop"></i><i class="art-star"></i><i class="art-spark"></i>
+  </div>
+  <div class="intro-art intro-art-project" aria-hidden="true">
+    <div class="art-paper art-paper-back"></div>
+    <figure class="art-print art-print-back"><img src="img/cc-character.webp" alt="" width="650" height="283"></figure>
+    <figure class="art-print art-print-front"><img src="img/cc-level.webp" alt="" width="625" height="500"></figure>
+    <img class="art-person" src="img/pc/a-boy2.png" alt="" width="392" height="602">
+    <i class="art-swoop"></i><i class="art-star"></i><i class="art-spark"></i>
+  </div>
   <div class="camp-intro-content">
     <h1><span>เส้นทาง TCAS 1</span><span class="o">ใน 3 วัน</span></h1>
     <p class="meta">4–6 ธ.ค. 2569 <span>ออนไลน์ผ่าน Discord</span></p>
     <a class="btn hero-btn" href="https://www.hamsterhub.co/portcamp">สมัครค่าย <span>190 บาท</span></a>
     <p class="hero-offer">มา 3 คน เหลือคนละ 90 บาท</p>
   </div>
+  <a class="hero-scroll" href="#choose-track">เลื่อนดูสองสาย</a>
 </section>
 
-<section class="hero camp-tracks" id="choose-track" aria-label="เลือก Track">
+<section class="hero camp-tracks" id="choose-track" aria-labelledby="choose-track-title">
+  <h2 class="h2" id="choose-track-title">สายไหนเหมาะกับเรา?</h2>
+  <p class="track-time">เลือกสายและแบ่งกลุ่มในค่าย 4 ธ.ค. เวลา 20:00–21:00</p>
   <div class="fls2" id="tracks">
     <button class="fl2 pk" type="button" data-sheet="sh-pf" aria-haspopup="dialog" aria-label="ดูรายละเอียด Portfolio Track" aria-describedby="portfolio-hook portfolio-summary">
       <span class="track-label">Portfolio Track</span>
-      <span class="out" id="portfolio-hook">มีผลงานแล้ว แต่ยังไม่รู้จะเล่ายังไง?</span>
-      <span class="track-summary" id="portfolio-summary">จัดพอร์ตจากงานที่มี แล้วซ้อมตอบคำถามสัมภาษณ์</span>
+      <span class="out" id="portfolio-hook">มีผลงานแล้ว เล่าให้เห็นตัวตน</span>
+      <span class="track-summary" id="portfolio-summary">จัดพอร์ต เขียน SOP และซ้อมสัมภาษณ์</span>
       <span class="pw"><img src="img/pc/cut-portfolio.webp" alt=""><span class="co2 c" style="left:30%;top:60%"><em>ซ้อมสัมภาษณ์</em></span><span class="co2 l" style="left:80%;top:30%"><em>สอนทำพอร์ต</em></span><img class="tcas" src="img/pc/tcas70-stk.png" alt="TCAS 70"></span><span class="hero-example">ภาพตัวอย่าง</span>
       <span class="cta2"><span>ดูรายละเอียด</span><i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i></span>
     </button>
     <span class="or2" aria-hidden="true">หรือ</span>
     <button class="fl2 bl" type="button" data-sheet="sh-pj" aria-haspopup="dialog" aria-label="ดูรายละเอียด Project Track" aria-describedby="project-hook project-summary">
       <span class="track-label">Project Track</span>
-      <span class="out" id="project-hook">ยังไม่มีผลงาน และไม่รู้จะเริ่มจากอะไร?</span>
-      <span class="track-summary" id="project-summary">หยิบสิ่งที่สนใจมาออกแบบเป็นไอเดีย<span class="nw">โปรเจกต์แรก</span> แล้วฝึกนำเสนอ</span>
+      <span class="out" id="project-hook">ยังไม่มีผลงาน ปั้นไอเดียแรก</span>
+      <span class="track-summary" id="project-summary">ร่างคอนเซ็ปต์โปรเจกต์ แล้วฝึกนำเสนอ</span>
       <span class="pw"><img src="img/pc/cut-concept.webp" alt=""><span class="co2 c" style="left:52%;top:40%"><em>จากไอเดียสู่คอนเซ็ปต์</em></span></span><span class="hero-example">ภาพตัวอย่าง</span>
       <span class="cta2"><span>ดูรายละเอียด</span><i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i></span>
     </button>
@@ -899,32 +1010,26 @@ body.reg-in .top .btn{visibility:hidden}
 </section>
 
 <section class="road" id="incamp">
-  <div class="wrap c rd-head"><h2 class="h2">3 วัน ลงมือทำอะไรบ้าง</h2></div>
+  <div class="wrap c rd-head"><h2 class="h2">3 วัน จากเลือกสายถึงเปิดบูธ</h2></div>
   <div class="rd" id="rd">
     <svg class="rd-line" aria-hidden="true"><path class="rl2"/></svg>
     <article class="stop s1">
       <img class="stk k1" src="img/pc/a-boy2.png" alt="" loading="lazy"><img class="stk k2" src="img/pc/a-pad.png" alt="" loading="lazy"><img class="stk k3" src="img/pc/a-star.png" alt="" loading="lazy">
-      <button class="pic2" type="button" data-sheet="sh-s1" aria-haspopup="dialog" aria-label="ไขภารกิจ Startup ดูรายละเอียด"><img src="img/pc/hv-2-opt.webp" alt="" loading="lazy"></button>
-      <div class="tx"><p class="dt"><b>4</b><span>ธ.ค.</span></p><h3>ไขภารกิจ Startup</h3>
+      <button class="pic2" type="button" data-sheet="sh-s1" aria-haspopup="dialog" aria-label="เลือกสายที่ใช่ ดูรายละเอียด"><img src="img/pc/hv-2-opt.webp" alt="" loading="lazy"></button>
+      <div class="tx"><p class="dt"><b>4</b><span>ธ.ค.</span></p><h3>เลือกสายที่ใช่</h3><p class="stop-note">ไขภารกิจ Startup ก่อนเลือก Track และแบ่งกลุ่ม</p>
         <button class="go" type="button" data-sheet="sh-s1" aria-haspopup="dialog">ดูรายละเอียด<i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div>
     </article>
     <article class="stop s3">
       <img class="stk k1" src="img/pc/a-girl2.png" alt="" loading="lazy"><img class="stk k2" src="img/pc/a-books.png" alt="" loading="lazy"><img class="stk k3" src="img/pc/a-laptop.png" alt="" loading="lazy">
-      <button class="pic2" type="button" data-sheet="sh-s3" aria-haspopup="dialog" aria-label="พัฒนาไอเดียไปกับทีม ดูรายละเอียด"><img src="img/pc/cut-tracks.webp" alt="" loading="lazy"><span class="ex">ภาพตัวอย่าง</span></button>
-      <div class="tx"><p class="dt"><b>5</b><span>ธ.ค.</span></p><h3>พัฒนาไอเดียไปกับทีม</h3><p class="stop-note">ทำ HamQuest และฟังเบื้องหลังเกม ARAYA</p>
+      <button class="pic2" type="button" data-sheet="sh-s3" aria-haspopup="dialog" aria-label="ลงมือทำผลงานกับทีม ดูรายละเอียด"><img src="img/pc/cut-tracks.webp" alt="" loading="lazy"><span class="ex">ภาพตัวอย่าง</span></button>
+      <div class="tx"><p class="dt"><b>5</b><span>ธ.ค.</span></p><h3>ลงมือทำผลงานกับทีม</h3><p class="stop-note">ทำ HamQuest และฟังเบื้องหลังเกม ARAYA</p>
         <button class="go" type="button" data-sheet="sh-s3" aria-haspopup="dialog">ดูรายละเอียด<i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div>
     </article>
     <article class="stop s4">
       <img class="stk k1" src="img/pc/a-boy1.png" alt="" loading="lazy"><img class="stk k2" src="img/pc/a-earring.png" alt="" loading="lazy"><img class="stk k3" src="img/pc/a-star.png" alt="" loading="lazy">
       <button class="pic2" type="button" data-sheet="sh-s4" aria-haspopup="dialog" aria-label="เปิดบูธโชว์ผลงาน ดูรายละเอียด"><img src="img/pc/booth.webp" alt="" loading="lazy"><span class="ex">ภาพตัวอย่าง</span></button>
-      <div class="tx"><p class="dt"><b>6</b><span>ธ.ค.</span></p><h3>เปิดบูธโชว์ผลงาน</h3>
+      <div class="tx"><p class="dt"><b>6</b><span>ธ.ค.</span></p><h3>เปิดบูธโชว์งาน รับ Feedback</h3><p class="stop-note">ปิดท้ายด้วย University Talk กับรุ่นพี่</p>
         <button class="go" type="button" data-sheet="sh-s4" aria-haspopup="dialog">ดูรายละเอียด<i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div>
-    </article>
-    <article class="stop s2">
-      <img class="stk k1" src="img/pc/a-girl1.png" alt="" loading="lazy"><img class="stk k2" src="img/pc/a-cap.png" alt="" loading="lazy">
-      <button class="pic2" type="button" data-sheet="sh-s2" aria-haspopup="dialog" aria-label="ถามรุ่นพี่เรื่องรอบพอร์ต ดูรายละเอียด"><img src="img/pc/cut-seniors.webp" alt="" loading="lazy"></button>
-      <div class="tx"><p class="dt"><b>6</b><span>ธ.ค.</span></p><h3>ถามรุ่นพี่เรื่องรอบพอร์ต</h3>
-        <button class="go" type="button" data-sheet="sh-s2" aria-haspopup="dialog">ดูรายละเอียด<i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div>
     </article>
     <div class="goal"><img class="stk g1" src="img/pc/a-girl2.png" alt="" loading="lazy"><b>กลับไปพร้อมพอร์ตที่พัฒนาขึ้น<br>หรือไอเดียโปรเจกต์ที่ต่อยอดได้</b></div>
   </div>
@@ -933,21 +1038,14 @@ body.reg-in .top .btn{visibility:hidden}
   <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <div class="sh-hero"><img src="img/pc/hv-2-opt.webp" alt=""></div>
   <p class="sx2-dt"><b>4</b> ธ.ค.</p>
-  <h3 id="sh-s1-t">ไขภารกิจ Startup</h3>
-  <div class="sx2-b"><p>ไขความลับ Startup ระดับโลกผ่านภารกิจ จากนั้นเลือก Track และแบ่ง House เพื่อแลกไอเดียกับเพื่อน</p><p class="exn">ภาพประกอบกิจกรรม</p></div>
-</div></dialog>
-<dialog class="sheet sx2" id="sh-s2" aria-labelledby="sh-s2-t"><div class="in">
-  <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <div class="sh-hero cut"><img src="img/pc/cut-seniors.webp" alt=""></div>
-  <p class="sx2-dt"><b>6</b> ธ.ค. เวลา 19:00–20:00</p>
-  <h3 id="sh-s2-t">ถามรุ่นพี่เรื่องรอบพอร์ต</h3>
-  <div class="sx2-b"><p>ฟังรุ่นพี่เล่าว่าเตรียมพอร์ตและเข้ามหาวิทยาลัยอย่างไร แล้วเลือกห้องพูดคุยตามคณะหรือหัวข้อที่สนใจ</p></div>
+  <h3 id="sh-s1-t">คืนแรก เลือกสายที่ใช่</h3>
+  <div class="sx2-b"><p>เริ่มด้วย Startup Mission เวลา 19:15–19:45 แล้วเลือก Portfolio Track หรือ Project Track เวลา 20:00–21:00 พร้อมแบ่ง House เพื่อแลกไอเดียกับเพื่อน</p><p class="exn">ภาพประกอบกิจกรรม</p></div>
 </div></dialog>
 <dialog class="sheet sx2" id="sh-s3" aria-labelledby="sh-s3-t"><div class="in">
   <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <div class="sh-hero cut"><img src="img/pc/cut-tracks.webp" alt=""></div>
   <p class="sx2-dt"><b>5</b> ธ.ค.</p>
-  <h3 id="sh-s3-t">พัฒนาไอเดียไปกับทีม</h3>
+  <h3 id="sh-s3-t">ลงมือทำผลงานกับทีม</h3>
   <div class="sx2-b">
     <p>ทำ HamQuest สะสมตั๋ว และเจอ Boss Battle ในค่าย แลกไอเดียใน House แล้วให้เพื่อนช่วยดูงานก่อนพัฒนาต่อ</p>
     <p class="cl">Special Talk เวลา 15:00–16:30</p>
@@ -960,7 +1058,7 @@ body.reg-in .top .btn{visibility:hidden}
   <div class="sh-hero"><img src="img/pc/booth.webp" alt=""></div>
   <p class="sx2-dt"><b>6</b> ธ.ค.</p>
   <h3 id="sh-s4-t">เปิดบูธโชว์ผลงาน</h3>
-  <div class="sx2-b"><p>13:00–15:00 ทำ Quest รอบสุดท้ายและส่งผลงาน</p><p>16:00–18:00 เปิดบูธออนไลน์ ให้เพื่อนเข้ามาดูงานและให้ Feedback</p><p class="exn">ภาพตัวอย่าง</p></div>
+  <div class="sx2-b"><p>13:00–15:00 ทำ Quest รอบสุดท้ายและส่งผลงาน</p><p>16:00–18:00 เปิดบูธออนไลน์ ให้เพื่อนเข้ามาดูงานและให้ Feedback</p><p>19:00–20:00 ฟังเทคนิคเตรียมรอบพอร์ตจากรุ่นพี่ แล้วเลือกห้องพูดคุยตามความสนใจ</p><p class="exn">ภาพตัวอย่าง</p></div>
 </div></dialog>
 
 
@@ -1040,7 +1138,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 
 /* schedule */
 const DAYS=[
-  {"tab":"4 ธ.ค.","title":"เปิดโลก Startup","rows":[["18:30–19:00","เช็กอิน"],["19:00–19:15","เปิดค่ายและชี้แจงกิจกรรม"],["19:15–19:45","Startup Mission ไขความลับ Startup ระดับโลก"],["20:00–21:00","เลือก Track และแบ่งกลุ่ม"]]},
+  {"tab":"4 ธ.ค.","title":"เปิดโลก Startup และเลือกสาย","rows":[["18:30–19:00","เช็กอิน"],["19:00–19:15","เปิดค่ายและชี้แจงกิจกรรม"],["19:15–19:45","Startup Mission ไขความลับ Startup ระดับโลก"],["20:00–21:00","เลือก Track และแบ่งกลุ่ม"]]},
   {"tab":"5 ธ.ค.","title":"คิด พัฒนา และสร้างความแตกต่าง","rows":[["13:00–15:00","ทำ Quest แลกไอเดียและพัฒนาผลงาน"],["15:00–16:30","จากไอเดียสู่การสร้างผลงานจริง กับพี่ก๊อก จัตุพร รักไทยเจริญชีพ ผู้สร้างเกม ARAYA และ Be Lost","Special Talk"],["16:30–18:00","ทำ Quest และให้ Feedback กับเพื่อน"],["19:00–20:00","คัดเลือก 15 ผลงานเพื่อนำเสนอ แยกตาม Track"],["20:00–20:20","กิจกรรมน้อมรำลึกในพระมหากรุณาธิคุณและเชิดชูพระอัจฉริยภาพด้านนวัตกรรมในรัชกาลที่ 9 พร้อมประกาศผลงานที่ได้รับเลือก"],["20:30–21:00","เริ่มทำคลิปนำเสนอผลงาน"]]},
   {"tab":"6 ธ.ค.","title":"เปิดบูธและนำเสนอผลงาน","rows":[["13:00–15:00","ทำ Quest รอบสุดท้ายและส่งผลงาน"],["16:00–18:00","เปิดบูธออนไลน์และรับ Feedback","Showcase"],["19:00–20:00","ฟังเทคนิคเข้ารอบ Portfolio จากรุ่นพี่ แยกห้องคุยตามความสนใจ"],["20:00–21:00","ปิดค่ายและกิจกรรม To Be Continued"]]}
 ];
@@ -1054,6 +1152,7 @@ const DAYS=[
 
 /* faq */
 const FAQ=[
+ ['เลือก Track ตอนไหน?','เลือกสายและแบ่งกลุ่มในค่ายวันที่ 4 ธ.ค. เวลา 20:00–21:00'],
  ['ยังไม่มีผลงาน เลือก Track ไหน?','Project Track เริ่มจากพัฒนาไอเดีย ร่างคอนเซ็ปต์ และฝึกนำเสนอ'],
  ['อยู่ ม.5 แต่มีผลงานแล้ว เลือก Portfolio Track ได้ไหม?','ได้ เลือกตามสิ่งที่อยากทำในค่าย ถ้ามีผลงานแล้วและอยากพัฒนาพอร์ต เลือก Portfolio Track ได้เลย'],
  ['ยังไม่มีคณะในใจ สมัครได้ไหม?','ได้ วันที่ 6 ธ.ค. มี University Talk กับรุ่นพี่ และเลือกห้องพูดคุยตามความสนใจได้'],
