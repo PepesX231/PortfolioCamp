@@ -285,6 +285,29 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
   .tiles b{font-size:16px}
   .tiles small{font-size:13px}
 }
+/* v11 focus: fewer words, one thing to look at per block */
+.tracks{grid-template-columns:1fr 1fr;gap:20px}
+.tk img{width:100%;height:auto;margin:0}
+.tk .pick{position:relative;margin-top:12px;width:100%;display:flex;flex-direction:column;align-items:flex-start;padding:14px 56px 14px 18px;border-radius:20px;background:#1c1c1e;text-align:left;transition:background .2s}
+.tk:hover .pick{background:#2c2c2e}
+.tk .pick small{font-size:15px;color:var(--mute-d)}
+.tk .pick b{font-size:24px;line-height:1.25;color:#fff}
+.tk .pick i{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#000}
+.hero-btn{margin-top:28px}
+.sx h3{margin-top:12px}
+.chips{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:9px 14px;border-radius:999px;background:var(--paper);font-size:16px;font-weight:500;color:var(--ink)}
+.chips li b{color:#b45309;margin-right:4px}
+.cl{margin-top:16px;font-size:14px;font-weight:700;color:#b45309}
+.cl+.chips{margin-top:8px}
+@media(max-width:734px){
+  .tracks{gap:8px;margin-top:24px}
+  .tk .pick{margin-top:8px;padding:10px 40px 10px 12px;border-radius:16px}
+  .tk .pick small{font-size:12px}
+  .tk .pick b{font-size:16px}
+  .tk .pick i{right:8px;width:26px;height:26px}
+  .chips li{font-size:15px;padding:8px 12px}
+}
 </style>
 </head>
 <body>
@@ -301,15 +324,12 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
   <p class="meta">4–6 ธ.ค. ออนไลน์ 190 บาท</p>
   <div class="tracks" id="tracks">
     <button class="tk" type="button" data-sheet="sh-pf" aria-haspopup="dialog" aria-label="Portfolio Track ได้พอร์ต 1 เล่ม ดูรายละเอียด">
-      <span class="pic"><img src="img/pc/hero-portfolio.jpg" alt=""><i><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i></span>
-      <span class="nm">มีผลงานแล้ว</span>
-      <span class="out">ได้พอร์ต 1 เล่ม</span>
+      <img src="img/pc/hero-portfolio.jpg" alt="">
+      <span class="pick"><small>มีผลงานแล้ว</small><b>ได้พอร์ต 1 เล่ม</b><i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></span>
     </button>
-    <span class="or" aria-hidden="true">หรือ</span>
-    <button class="tk" type="button" data-sheet="sh-pj" aria-haspopup="dialog" aria-label="Project Track ได้คอนเซ็ปเกม 1 ชิ้น ดูรายละเอียด">
-      <span class="pic"><img src="img/pc/hero-concept.jpg" alt=""><i><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i></span>
-      <span class="nm">ยังไม่มีผลงาน</span>
-      <span class="out">ได้คอนเซ็ปเกม</span>
+    <button class="tk" type="button" data-sheet="sh-pj" aria-haspopup="dialog" aria-label="Project Track ได้คอนเซ็ปเกม ดูรายละเอียด">
+      <img src="img/pc/hero-concept.jpg" alt="">
+      <span class="pick"><small>ยังไม่มีผลงาน</small><b>ได้คอนเซ็ปเกม</b><i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></span>
     </button>
   </div>
   <a class="btn hero-btn" href="https://www.hamsterhub.co/portcamp">สมัครค่าย</a>
@@ -336,24 +356,24 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6
 <section class="sec light" id="incamp">
   <div class="wrap c head">
     <h2 class="h2">3 วันในค่ายมีอะไร</h2>
-    <p class="lead"><span class="nw">ออนไลน์ทั้งหมด</span> <span class="nw">ผ่าน Discord และ HamsVillage</span></p>
+    
   </div>
   <div class="wrap story">
     <article class="st">
       <div class="sm"><img src="img/pc/hv-2-opt.webp" alt="ภาพในเกม HamsVillage" loading="lazy"></div>
-      <div class="sx"><span class="when">ตลอด 3 วัน</span><h3>เรียนในหมู่บ้านออนไลน์</h3><p>HamsVillage คือแผนที่ออนไลน์ของค่าย เดินไปหาเพื่อนและเข้าห้องเรียนได้</p><ul class="tiles c2"><li><span class="k">โซน</span><b>Project Zone</b><small>ดูเกมที่เพื่อนคิด</small></li><li><span class="k">โซน</span><b>Portfolio Zone</b><small>เปิดดูพอร์ตเพื่อน</small></li><li><span class="k">โซน</span><b>University Zone</b><small>ข้อมูลคณะและมหาลัย</small></li><li><span class="k">ระหว่างค่าย</span><b>ภารกิจ</b><small>ทำภารกิจ รับไอเทม</small></li></ul></div>
+      <div class="sx"><span class="when">ตลอด 3 วัน</span><h3>เรียนในหมู่บ้านออนไลน์</h3><ul class="chips"><li>Project Zone</li><li>Portfolio Zone</li><li>University Zone</li><li>ทำภารกิจ</li></ul></div>
     </article>
     <article class="st">
       <div class="sm dk"><img src="img/pc/seniors-fan.jpg" alt="โปสเตอร์รุ่นพี่ DEK69" loading="lazy"></div>
-      <div class="sx"><span class="when">ทุกคืน</span><h3>คุยกับรุ่นพี่มหาลัย</h3><p>รุ่นพี่ที่ติดมหาลัยแล้วมาเล่าและตอบคำถาม</p><ul class="tiles c3"><li><span class="k">4 ธ.ค.</span><b>19:30</b><small>รู้จักคณะ</small></li><li><span class="k">5 ธ.ค.</span><b>19:00</b><small>เปิดพอร์ตจริง</small></li><li><span class="k">6 ธ.ค.</span><b>19:00</b><small>ถามตอบ</small></li></ul></div>
+      <div class="sx"><span class="when">ทุกคืน</span><h3>คุยกับรุ่นพี่มหาลัย</h3><ul class="chips"><li><b>4 ธ.ค.</b> รู้จักคณะ</li><li><b>5 ธ.ค.</b> ดูพอร์ตจริง</li><li><b>6 ธ.ค.</b> ถามตอบ</li></ul></div>
     </article>
     <article class="st">
       <div class="sm dk"><img src="img/pc/tracks-both.jpg" alt="ภาพตัวอย่างงานของทั้งสอง Track" loading="lazy" style="object-fit:contain"><span class="tag">ภาพตัวอย่าง</span></div>
-      <div class="sx"><span class="when">5 ธ.ค.</span><h3>ลงมือทำงานของตัวเอง</h3><p>แยกเรียนตาม Track ที่เลือก</p><ul class="tiles c2"><li><span class="k">Portfolio Track</span><b>พอร์ต 1 เล่ม</b><small>เล่าเรื่องผลงาน เขียน SOP จัดหน้าพอร์ต ซ้อมสัมภาษณ์</small></li><li><span class="k">Project Track</span><b>คอนเซ็ปเกม</b><small>คิดไอเดีย ออกแบบด่านและตัวละคร วางระบบเกม</small></li></ul></div>
+      <div class="sx"><span class="when">5 ธ.ค.</span><h3>ลงมือทำงานของตัวเอง</h3><p class="cl">Portfolio Track</p><ul class="chips"><li>เขียน SOP</li><li>จัดหน้าพอร์ต</li><li>ซ้อมสัมภาษณ์</li></ul><p class="cl">Project Track</p><ul class="chips"><li>คิดไอเดียเกม</li><li>ออกแบบด่าน</li><li>วางระบบเกม</li></ul></div>
     </article>
     <article class="st">
       <div class="sm"><img src="img/pc/booth.webp" alt="" loading="lazy"><span class="tag">ภาพตัวอย่าง</span></div>
-      <div class="sx"><span class="when">6 ธ.ค.</span><h3>เปิดบูธโชว์ผลงาน</h3><p>นำงานที่ทำในค่ายมาโชว์ให้เพื่อนและพี่ ๆ ดู</p><ul class="tiles c2"><li><span class="k">15:00</span><b>ส่งงาน</b></li><li><span class="k">16:00–17:30</span><b>เปิดบูธ</b></li></ul></div>
+      <div class="sx"><span class="when">6 ธ.ค.</span><h3>เปิดบูธโชว์ผลงาน</h3><ul class="chips"><li><b>15:00</b> ส่งงาน</li><li><b>16:00</b> เปิดบูธ</li></ul></div>
     </article>
   </div>
 </section>
