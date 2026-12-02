@@ -742,6 +742,28 @@ dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0
 .pst .pb,.pst.bl .pb{position:static!important;background:none!important;padding:12px 14px 14px!important;text-align:left!important}
 .pst .pf{position:static!important;margin-top:auto}
 @media(max-width:734px){.pst .pi2{margin:8px 8px 0}.pst .pb,.pst.bl .pb{padding:10px 10px 12px!important}}
+/* v25 floating picks: no boxes */
+.fls{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:820px;margin:44px auto 0;padding:0 18px}
+.fl{position:relative;display:block;padding:0 0 20px;border:0;background:none;cursor:pointer;color:#fff;text-align:center}
+.fl .glow{position:absolute;left:8%;right:8%;top:6%;height:70%;border-radius:50%;filter:blur(38px);opacity:.75;pointer-events:none}
+.fl.pk .glow{background:#ff4d6d}.fl.bl .glow{background:#2a6dff}
+.fl .ph{position:relative;display:block;aspect-ratio:1/1;border-radius:20px;overflow:hidden;transform:rotate(-5deg);box-shadow:0 20px 40px rgba(0,0,0,.5);transition:transform .3s}
+.fl.bl .ph{transform:rotate(5deg)}
+.fl:hover .ph{transform:rotate(0) scale(1.03)}
+.fl .ph img{width:100%;height:100%;object-fit:cover}
+.fl.pk .ph img{object-position:40% 70%}
+.fl .ex{position:absolute;left:8px;top:8px;font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.55)}
+.fl .who{position:relative;display:inline-block;margin-top:-18px;padding:4px 10px;border-radius:6px;background:#fff;color:#111;font-size:13px;font-weight:700;transform:rotate(-3deg);box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.fl.bl .who{transform:rotate(3deg)}
+.fl .out{display:block;margin-top:10px;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.fl.pk .out{color:#ff7a93}.fl.bl .out{color:#6b9bff}
+.fl .pl{position:absolute;right:-4px;top:-10px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#111;box-shadow:0 6px 16px rgba(0,0,0,.4);transition:transform .25s}
+.fl.pk .pl{right:auto;left:-4px}
+.fl:hover .pl{transform:rotate(90deg)}
+.fl:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:20px}
+@media(max-width:734px){.fls{gap:14px;margin-top:34px;padding:0 20px}.fl .out{font-size:20px;margin-top:8px}.fl .who{font-size:11px;padding:3px 8px;margin-top:-14px}.fl .pl{width:32px;height:32px;top:-12px}.fl .ph{border-radius:16px}}
+.fl .ex{left:auto;top:auto;right:8px;bottom:8px}
+@media(min-width:735px){.fls{gap:72px;max-width:780px}}
 </style>
 </head>
 <body>
@@ -756,18 +778,20 @@ dialog.sheet{border:0!important;background:#fff;box-shadow:0 -10px 40px rgba(0,0
 <section class="hero" id="hero">
   <h1><span>เส้นทาง TCAS 1</span><span class="o">ใน 3 วัน</span></h1>
   <p class="meta">4–6 ธ.ค. ออนไลน์ 190 บาท</p>
-  <div class="psts" id="tracks">
-    <button class="pst pk" type="button" data-sheet="sh-pf" aria-haspopup="dialog" aria-label="มีผลงานแล้ว ได้พอร์ต 1 เล่ม ดูรายละเอียด">
-      <span class="pm"><i>PORTFOLIO</i><i>TRACK</i><i>ม.6</i></span>
-      <span class="pi2"><img src="img/pc/board-portfolio.jpg" alt=""><span class="ex">ภาพตัวอย่าง</span></span>
-      <span class="pb"><small>มีผลงานแล้ว</small><b>ได้พอร์ต 1 เล่ม</b></span>
-      <span class="pf"><em>ดูรายละเอียด</em><i class="pl"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></span>
+  <div class="fls" id="tracks">
+    <button class="fl pk" type="button" data-sheet="sh-pf" aria-haspopup="dialog" aria-label="มีผลงานแล้ว ได้พอร์ต 1 เล่ม ดูรายละเอียด">
+      <span class="glow"></span>
+      <span class="ph"><img src="img/pc/board-portfolio.jpg" alt=""><span class="ex">ภาพตัวอย่าง</span></span>
+      <span class="who">มีผลงานแล้ว</span>
+      <span class="out">ได้พอร์ต 1 เล่ม</span>
+      <span class="pl"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
     </button>
-    <button class="pst bl" type="button" data-sheet="sh-pj" aria-haspopup="dialog" aria-label="ยังไม่มีผลงาน ได้คอนเซ็ปเกม ดูรายละเอียด">
-      <span class="pm"><i>PROJECT</i><i>TRACK</i><i>ม.4–5</i></span>
-      <span class="pi2"><img src="img/pc/board-concept.jpg" alt=""><span class="ex">ภาพตัวอย่าง</span></span>
-      <span class="pb"><small>ยังไม่มีผลงาน</small><b>ได้คอนเซ็ปเกม</b></span>
-      <span class="pf"><em>ดูรายละเอียด</em><i class="pl"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></span>
+    <button class="fl bl" type="button" data-sheet="sh-pj" aria-haspopup="dialog" aria-label="ยังไม่มีผลงาน ได้คอนเซ็ปเกม ดูรายละเอียด">
+      <span class="glow"></span>
+      <span class="ph"><img src="img/pc/board-concept.jpg" alt=""><span class="ex">ภาพตัวอย่าง</span></span>
+      <span class="who">ยังไม่มีผลงาน</span>
+      <span class="out">ได้คอนเซ็ปเกม</span>
+      <span class="pl"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
     </button>
   </div>
   <a class="btn hero-btn" href="https://www.hamsterhub.co/portcamp">สมัครค่าย 190 บาท</a>
